@@ -1,0 +1,64 @@
+SỔ BÀI  •  TÁ LẢ VÀ BINH
+
+MỘT NGƯỜI GHI ĐIỂM
+
+Mở so-bai.html trong trình duyệt. File chạy độc lập, không cần mạng.
+Sổ riêng nằm trong trình duyệt trên thiết bị đó. Nếu muốn đổi máy, hãy vào
+Lịch sử → Tải bản sao, rồi chọn Nhập bản sao trên máy mới.
+
+NHIỀU NHÓM DÙNG ĐIỆN THOẠI, IPAD VÀ MÁY TÍNH
+
+1. Giải nén cả thư mục. Trên máy tính Windows có Node.js, chạy
+   Mo-ban-chung.cmd rồi mở http://127.0.0.1:8765/ trên chính máy tính đó.
+2. Chọn Mã QR kết nối. Mỗi máy tham gia kết nối cùng Wi-Fi riêng, quét mã
+   và mở trang trong trình duyệt. Nếu có nhiều mã, chọn mã của mạng Wi-Fi
+   đang dùng. Không dùng địa chỉ 127.0.0.1 trên điện thoại.
+3. Tạo nhóm đầu. Dùng nút + để thêm nhóm khác. Chạm tên nhóm để chuyển
+   bàn. Mỗi bàn nên có một người nhập. Bấm biểu tượng biểu đồ cạnh các
+   nhóm để xem kết quả chung. Điểm mới thường hiện sau khoảng 2 giây.
+4. Giữ máy tính hoạt động và cửa sổ máy chủ mở. Khi chơi xong, chờ các máy
+   báo Đã đồng bộ, tải một bản sao rồi đóng cửa sổ. Mở lại máy chủ sẽ tạo
+   mã QR mới và giữ dữ liệu đã lưu.
+
+Mã QR cho phép xem và sửa mọi nhóm trong sổ chung, kể cả lịch sử. Chỉ dùng
+trên mạng riêng tin cậy vì kết nối HTTP không mã hoá. Không chia sẻ mã công
+khai. Muốn tách dữ liệu, hãy dùng sổ riêng.
+
+Nếu điện thoại không kết nối được, kiểm tra máy tính còn chạy và đang dùng
+cùng mạng. Mạng khách có thể tách các thiết bị. Nếu máy chủ báo không có
+mạng, hãy kết nối Wi-Fi trước rồi mở lại máy chủ.
+
+GHI ĐIỂM
+
+• Điền tên nhóm, chọn 2–4 người và nhập tên. Để trống sẽ dùng tên mặc định.
+  Muốn đổi tên trong buổi, chạm vào tên trên bảng tổng.
+• Mỗi vòng mặc định 12 ván Tá lả rồi 12 ván Binh. Bấm +, − hoặc nhập số.
+  Đặt 0 để bỏ một trò. Có thể thêm vòng, đảo thứ tự và chỉnh mức tiền.
+• Tá lả thường dùng Nhì 10, Ba 20, Bét 30. Người nhất nhận tổng các khoản
+  thua. Móm 40 thay cho hạng cuối. Có thể chọn nhiều người móm.
+• Ù và Đền làng thay cho xếp hạng. Mỗi người còn lại trả người ù 50,
+  hoặc người đền trả mỗi người còn lại 50.
+• Người mất chốt trả trực tiếp cho người ăn. Thêm chốt đúng thứ tự.
+  Giá mặc định là 40, 50, 60… và tính lại từ đầu ở ván mới. Nếu ghi chốt
+  ở ván ù hay đền thì khoản này cộng riêng.
+• Binh mặc định 10 đồng mỗi chi. Nhập chi ròng từng người hoặc so từng cặp.
+  Với cặp A / B, +2 nghĩa là A ăn B 2 chi, −2 nghĩa là B ăn A 2 chi.
+  Gộp chi thưởng phạt vào số đã nhập. Tổng chi cả bàn phải bằng 0.
+• Chạm vào dòng ván để xem, sửa hoặc xoá. Đổi giá trong Cài đặt sẽ hỏi
+  trước khi tính lại cả buổi. Chốt sổ gộp tất cả vòng của riêng nhóm đó.
+  Thống kê thắng, thua hoặc hoà dựa trên tiền ròng mỗi ván.
+
+LƯU VÀ KHÔI PHỤC
+
+• Máy chủ lưu %LOCALAPPDATA%\SoBai\ban-chung.json và một bản trước lần
+  lưu gần nhất trong du-phong.json. Nếu tệp chính không đọc được, máy chủ
+  thử khôi phục bản trước và giữ tệp lỗi để kiểm tra.
+• Lịch sử hiển thị dung lượng dữ liệu ước tính. Tải bản sao xuất tất cả
+  các nhóm của sổ đang dùng. Nhập bản sao giữ lại các buổi hiện tại.
+  Sổ riêng và sổ chung tách biệt. Dùng bản sao để chuyển giữa hai chế độ.
+• Để sau chỉ giữ ván đang nhập trong tab hiện tại. Hãy bấm Lưu ván để
+  ghi điểm. Nếu mạng ngắt, giữ tab mở và đợi báo Đã đồng bộ. Nếu sắp rời
+  trang khi còn thay đổi chưa gửi, hãy vào Lịch sử và tải bản sao trước.
+• Nếu hai máy cùng sửa một nhóm, bản đã ghi trên máy chủ được giữ nguyên.
+  Máy còn lại có thể tải bản sao, lấy bản máy chủ hoặc giữ bản riêng để
+  đối chiếu. Không cộng hai bản vào nhau.

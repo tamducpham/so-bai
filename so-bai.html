@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sổ Bài · Tá lả &amp; Binh</title>
+<style>
+:root{--bg:#f8f7f2;--paper:#fff;--dark:#143b33;--ink:#172f29;--muted:#60706a;--green:#09634f;--green2:#074e3f;--mint:#e6f4ec;--line:#e2e6df;--field:#fcfcfa;--red:#b43d32;--peach:#ffebe5;--gold:#f8cd78;--shadow:0 2px 4px #233f2c06,0 8px 24px #233f2c04;--r:21px;--pad:26px;--safe:env(safe-area-inset-bottom,0px);font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;line-height:1.45;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+body{min-width:280px;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+body:has(dialog[open]){overflow:hidden}
+button,input,select{font:inherit;color:inherit;min-width:0;touch-action:manipulation}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:1px solid transparent;font-weight:650;min-height:44px;padding:0 14px;border-radius:12px;transition:background .16s,border-color .16s,transform .12s;line-height:1.25;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){transform:scale(.975)}
+button:disabled{opacity:.44;cursor:default}
+input,select{font-size:1rem;min-height:46px;background:var(--field);border:1px solid #d5ded7;border-radius:12px;padding:8px 12px}
+input{width:100%}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=checkbox]{width:21px;height:21px;min-height:auto;accent-color:var(--green)}
+input:focus,select:focus{background:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #2c9382;outline-offset:2px}
+button svg,.ico,.suit{width:21px;height:21px;flex:none;display:block}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,4.4vw,3.25rem);letter-spacing:-.035em;line-height:1.16}
+h2,h3{line-height:1.32;letter-spacing:-.022em}
+h2{font-size:1.34rem} h3{font-size:1.07rem}
+p{line-height:1.55}small,.hint{font-size:.88rem;color:var(--muted);font-weight:450}
+[hidden]{display:none!important}
+.wrap{width:min(1056px,94%);margin-inline:auto}
+.row,.between,.brand,.section,.player,.center{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrapline{flex-wrap:wrap}
+.center{justify-content:center}
+.grow{flex:1;min-width:0}
+.stack{display:grid;gap:14px;min-width:0}
+.stack>*{min-width:0}
+.nomargin{margin:0}
+.section{gap:11px}
+.section>.ico{width:24px;height:24px;color:var(--green)}
+.navbar{border-bottom:1px solid var(--line);background:#fffefb;padding-top:env(safe-area-inset-top)}
+nav{min-height:76px}
+.brand{gap:11px;color:var(--dark);font-size:1.53rem;letter-spacing:-.045em;font-weight:800}
+.logo{width:43px;height:46px}
+.navtools{gap:6px}
+.navtools button{font-size:.95rem;color:#334d44}
+.vline{height:22px;width:1px;background:var(--line);margin:0 5px}
+.icon{min-width:44px;width:44px;min-height:44px;padding:0;flex:none;border-radius:12px;color:var(--muted)}
+.link{color:var(--green);font-size:.94rem;padding:0 9px}
+.outline{background:var(--paper);border-color:#d4dfd7;color:var(--dark)}
+.soft{background:var(--mint);color:var(--green2)}
+.primary{background:var(--green);color:white;border-color:var(--green);box-shadow:0 2px 4px #032d2014;min-height:54px;padding:0 25px;gap:12px;border-radius:15px;font-weight:700}
+.primary .ico{width:22px;height:22px}
+.danger{color:var(--red)}
+.destruct{background:var(--red);color:#fff;min-height:48px}
+.muted{color:var(--muted)}
+#main{padding:26px 0 38px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse 65% 160% at 75% 23%,#17695800 50%,#07372e88),linear-gradient(110deg,#0a4d3e,#12604e 75%,#0a4c3e);color:#fffdf3;padding:26px 36px 29px}
+.hero h1{margin:8px 0 12px}
+.date{color:#f6d491;font-size:.91rem;font-weight:600;gap:8px}
+.date .ico{width:17px;height:17px}
+.summary{gap:12px;display:flex;align-items:center;flex-wrap:wrap;font-weight:500;color:#f2f9f1;font-size:1rem}
+.dot{width:4px;height:4px;background:#e6c37c;border-radius:50%}
+.art{position:absolute;z-index:-1;right:0;top:0;height:100%;width:auto;max-width:65%;overflow:visible;pointer-events:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin-top:22px}
+.box{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);min-width:0}
+.panel{padding:21px var(--pad) 25px}
+.panelhead{min-height:48px;margin-bottom:17px;gap:6px}
+.panelhead .link{margin-right:-8px}
+.segment{display:inline-flex;padding:3px;background:#f0f2ee;border-radius:13px;gap:2px}
+.segment button{min-height:44px;padding:0 14px;color:var(--muted);font-weight:600;border-radius:10px}
+.segment .active{color:var(--green2);background:white;box-shadow:0 1px 4px #19362f1a;font-weight:700}
+.count button{min-width:44px;padding:0 9px;min-height:44px}
+.count .active{background:var(--green);color:white}
+.people{display:grid;gap:12px}
+.namebox{display:flex;align-items:center;gap:13px;border:1px solid #dce2db;background:var(--field);border-radius:14px;min-height:56px;padding:6px 16px 6px 11px;cursor:text}
+.namebox:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--mint);background:white}
+.namebox input{font-size:1.02rem;flex:1;min-height:40px;background:transparent;border:none;outline:0;padding:0;font-weight:600;border-radius:0}
+.namebox .ico{width:17px;height:17px;color:#7b8982}
+.namebox input::placeholder{color:#61746c;font-weight:450;opacity:1}
+.namebox:has([aria-invalid=true]){border-color:var(--red);background:#fff6f3}
+.namebox:focus-within .ico{color:var(--green)}
+.namesHint{margin-top:10px;font-size:.86rem;color:var(--muted)}
+.setupNames{display:flex;flex-wrap:wrap;gap:7px 15px}
+.setupNames .player{font-size:.9rem}
+.setupNames .badge{width:24px;height:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:36px;height:36px;flex:none;background:#dbf1e7;color:#0a6652}
+.badge .suit{width:56%;height:56%}
+.s1{color:#ce493c;background:#ffe4de}
+.s2{color:#495d9c;background:#e5ebff}
+.s3{color:#b16613;background:#ffefce}
+.plans{gap:14px}
+.plan{padding:15px 18px 18px;border:1px solid var(--line);border-radius:16px;background:#fcfcf9;display:grid;gap:12px}
+.planhead{min-height:30px}
+.planhead .amount{color:var(--green2);background:#e7f2e9;border-radius:9px;font-size:.86rem;padding:4px 10px;font-weight:650}
+.game{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.game .row{font-weight:650;gap:13px}
+.mini{width:43px;height:49px;flex:none}
+.step{background:white;border:1px solid #d8e0d9;box-shadow:0 1px 3px #163d2c05;display:inline-grid;grid-template-columns:45px 54px 45px;border-radius:13px;align-items:center}
+.step input{border:0;text-align:center;padding:0;min-height:42px;background:white;font-size:1.1rem;font-weight:700;border-radius:6px}
+.step .icon{color:var(--green);font-weight:600;min-height:45px}
+.step .ico{width:19px;height:19px}
+.ruleline{height:1px;background:var(--line)}
+.planend{margin-top:1px;padding-top:9px;border-top:1px dashed #d9e0d9}
+.planend .link{font-size:.9rem;min-height:44px;margin:-3px -7px}
+.planend .ico{width:18px;height:18px}
+.tickbar{display:flex;gap:3px;max-width:55%;width:150px;height:14px}
+.tickbar span{flex:1;background:#23816a;border-radius:4px}
+.tickbar .b{background:#ecad52}
+.actionbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.actionbar .primary{min-width:226px}
+.autosave{gap:8px;font-size:.89rem;color:var(--muted)}
+.autosave .ico{width:19px;height:19px}
+.note{padding:13px 15px;color:var(--green2);background:#edf6ef;border-radius:13px;font-size:.92rem}
+.alert{color:#9c342a;background:#fff0eb;padding:9px 12px;border-radius:10px;font-size:.91rem}
+#warning{margin-top:12px}
+#toast{position:fixed;bottom:calc(24px + var(--safe));left:50%;transform:translateX(-50%);padding:13px 20px;background:#153e35;color:white;border-radius:14px;box-shadow:0 6px 24px #0c312a26;z-index:15;width:max-content;max-width:92%;pointer-events:none;text-align:center}
+dialog{width:min(552px,94vw);max-height:94vh;max-height:94dvh;max-width:none;padding:0;border:none;border-radius:24px;box-shadow:0 18px 80px #08231b38;color:inherit;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
+dialog::backdrop{background:#0d241ec2;backdrop-filter:blur(3px)}
+@keyframes pop{from{opacity:.55;transform:translateY(10px)}}
+dialog.wide{width:min(908px,96vw)}
+dialog.medium{width:min(666px,94vw)}
+.dhead,.dfoot{padding:15px 23px;border-bottom:1px solid var(--line);flex:none}
+.dhead h2{font-size:1.32rem}
+.dhead .icon{margin-right:-7px}
+.dbody{padding:21px 24px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.dfoot{border:0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dfoot .primary{min-height:50px;padding:0 20px}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rates.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rates.four input{padding-inline:9px}
+.rates.single{display:block}
+.rates.single label{grid-template-columns:1fr minmax(90px,48%);align-items:center}
+.rateFields{gap:12px}
+.groupField{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}
+.groupField input{width:64%;flex:1;max-width:76%;font-weight:600}
+.groupTabs{display:flex;align-items:stretch;gap:8px;margin-bottom:14px}
+.groupList{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.groupList button{justify-content:flex-start;text-align:left;min-width:108px;max-width:220px;background:#fff;border:1px solid #dce2db;padding:8px 18px;flex:none;overflow-wrap:anywhere}
+.groupList button.active{color:var(--green2);background:#e3f2e9;border-color:#23735c;box-shadow:inset 0 0 0 1px #23735c}
+.groupList small{font-size:.8rem;display:block;margin-top:3px}
+.groupTabs .outline{flex:none;color:var(--green)}
+.groupTitle{overflow-wrap:anywhere;font-weight:650}
+#dtitle{overflow-wrap:anywhere}
+.entryfoot .pause{color:var(--green);margin-left:auto}
+.livebar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--green);padding:6px 0 0}
+.livebar:not([hidden])~main{padding-top:12px}
+.livebar .link{padding-inline:6px}
+#network{font-weight:600;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#network::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+#network.pending{color:#8b5506}
+#warning button{margin:5px}
+.qrCode{width:min(275px,100%);margin:auto}
+.qrCode svg{display:block;width:100%}
+.inviteLink{font-size:1rem;width:100%}
+.qrGroup{padding:12px;border:1px solid var(--line);border-radius:15px;text-align:center}
+#overview{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start}
+.rates label,.field{font-size:.9rem;display:grid;align-content:end;gap:6px;color:#395249;font-weight:600}
+.rates input{font-weight:700;font-size:1.08rem;background:white}
+.regroup{border-bottom:1px solid var(--line);padding-bottom:18px}
+dialog .people{grid-template-columns:1fr 1fr}
+details{border:1px solid var(--line);border-radius:13px}
+summary{cursor:pointer;font-weight:650;padding:13px 16px}
+details>div{padding:0 16px 14px}
+.helptext p+p{margin-top:10px}
+.helptext{font-size:.96rem}
+</style>
+<style>
+.playhead{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.playhead h1{font-size:2.16rem;margin:0}
+.playhead .summary{font-size:.95rem;gap:9px}
+.playhead .outline{border-color:#ffffff45;background:#ffffff16;color:white}
+.playhead .primary{background:var(--gold);color:var(--dark);min-height:48px;border-color:transparent;padding:0 18px}
+.playhead select{background:#fff;color:var(--dark);max-width:100%}
+.progress{background:#ffffff40;border-radius:10px;height:6px;overflow:hidden;max-width:420px}
+.progress div{background:var(--gold);height:100%;border-radius:inherit}
+.totals{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:19px 0;margin:18px 0}
+.totals>div{padding:0 22px;min-width:0}
+.totals>div+div{border-left:1px solid var(--line)}
+.rename{display:flex;justify-content:flex-start;max-width:100%;gap:7px;padding:0 3px;margin:-4px -3px 0;min-height:44px;text-align:left}
+.rename .ico{width:14px;height:14px;color:var(--muted)}
+.player{font-weight:650;min-width:0;overflow-wrap:anywhere;gap:9px}
+.player span:last-child{min-width:0}
+.balance{display:block;font-size:1.8rem;letter-spacing:-.035em;line-height:1.2;margin-top:7px;overflow-wrap:anywhere}
+.win{color:#007151}
+.loss{color:var(--red)}
+.even{color:#465e55}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools select{font-size:.95rem;max-width:100%;background:white}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:13px}
+.tabs button{color:var(--muted);border-radius:0;border-bottom:3px solid transparent;padding:0 8px;min-height:50px}
+.tabs button.active{color:var(--green);border-bottom-color:var(--green);font-weight:750}
+.tablebox{overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-spacing:0;border-collapse:separate;text-align:center;width:100%;font-size:.96rem;line-height:1.4}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#f1f4ee;font-size:.89rem;font-weight:650;color:#435c51}
+th:first-child,td:first-child{text-align:left;padding-left:20px}
+tr:last-child td{border-bottom:0}
+td small,th small{font-size:.8rem;display:block}
+td strong{font-size:1.02rem}
+tbody tr[data-do]{cursor:pointer}
+tfoot td{background:#f2f7f3;font-weight:750}
+.ledger{table-layout:fixed}
+.tablebox:has(.ledger){overflow:clip}
+.ledger th{position:sticky;top:0;z-index:2}
+.ledger th:first-child{width:120px}
+.ledger th:last-child{width:64px}
+.ledger td{padding-block:8px}
+.ledger td:first-child{font-size:.9rem}
+.ledger .badge{width:25px;height:25px}
+.ledger th .player{justify-content:center}
+.ledger tr[data-do]{position:relative;scroll-margin-block:92px}
+.ledger .icon{color:var(--green);position:absolute;inset:0;width:100%;height:100%;padding-right:20px;justify-content:flex-end;border:0;border-radius:0;outline-offset:-3px}
+.ledger .icon:hover:not(:disabled){background:transparent}
+.ledger .icon:active:not(:disabled){transform:none;background:#14604810}
+.stats th,.stats td{overflow-wrap:normal}
+.stats th:not(:first-child),.stats td:not(:first-child){white-space:nowrap}
+.stats .compact{display:none}
+.empty{padding:40px 20px;text-align:center}
+.empty .mini{width:64px;height:72px;margin-bottom:9px}
+.empty p{margin:6px auto 0}
+.stats h3{padding:17px 20px}
+.stats table{min-width:420px}
+.stats .hint{padding:12px 18px;border-top:1px solid var(--line)}
+.stats .player{min-width:84px}
+.stats th:first-child,.stats td:first-child{position:sticky;left:0}
+.stats td:first-child{background:white}
+.stats .badge{width:25px;height:25px}
+.statbar{margin:10px 0 4px;display:flex;height:6px;border-radius:6px;overflow:hidden;background:#e3e8e4}
+.statbar i:first-child{background:#159073}
+.statbar i:last-child{background:#df7163}
+.gameopts{display:flex;flex-wrap:wrap;gap:6px}
+.gameopts button{flex:1;padding:0 6px}
+.full{width:100%}
+.entry{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:23px;align-items:start}
+.entry .preview{background:#f7f8f4;border-radius:17px;padding:18px;gap:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid #d6dfd9;border-radius:15px;display:grid;justify-content:stretch;gap:8px;text-align:left;padding:12px;background:white;position:relative;min-height:82px;min-width:0}
+.tile .badge{height:29px;width:29px}
+.tile .player{font-size:1rem}
+.tile.chosen,.choice{border-color:#0b7055;background:#edf8f1;box-shadow:inset 0 0 0 1px var(--green);color:var(--green2)}
+.tile .between{font-size:.92rem;gap:4px;flex-wrap:wrap}
+.tile strong{overflow-wrap:anywhere}
+.ranklist{display:flex;gap:6px;flex-wrap:wrap}
+.ranklist button{flex:1;min-width:50px;font-size:.95rem;padding:0 6px;min-height:50px}
+.chots{padding-top:12px;border-top:1px solid var(--line);gap:9px}
+.chotline{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end}
+.chotline select{width:100%;padding:6px}
+.chotline .field{font-size:.85rem;min-width:0}
+.chotline .icon{background:#f9f3f0}
+.chots .link{justify-self:start;margin-left:-7px}
+.moneyline{display:flex;justify-content:space-between;gap:8px;align-items:center;overflow-wrap:anywhere}
+.moneyline .badge{width:29px;height:29px}
+.moneyline strong{font-weight:750;text-align:right}
+.transfer{font-size:.87rem}
+.transfer>span{min-width:0}
+.transfer b{text-align:right}
+.moneyline .ico{display:inline-block;vertical-align:middle;width:16px;height:16px}
+.preview{gap:12px}
+.check{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:600;cursor:pointer}
+.chiline{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.chiline .player{flex-wrap:wrap;line-height:1.3}
+.chiline .badge{width:28px;height:28px}
+.chiline .step{grid-template-columns:44px 55px 44px}
+.chiline .step input{min-height:44px}
+.chiline .step:has(input:disabled){background:#f3f5f0;box-shadow:none}
+.chiline .step input:disabled{background:transparent;opacity:1;color:var(--green);-webkit-text-fill-color:var(--green)}
+.pairname{overflow-wrap:anywhere;font-weight:650;min-width:0}
+.tinyrow{font-size:.88rem;gap:5px}
+.option{justify-content:flex-start;text-align:left;border-color:var(--line);min-height:52px;padding:12px;gap:12px}
+.option .ico:last-child{margin-left:auto}
+.hist{border-bottom:1px solid var(--line);padding:7px 0}
+.hist .option{border:0;padding-left:3px;flex:1;min-width:0}
+.hist small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.hist .icon{margin-right:-5px}
+.tag{display:inline-block;border-radius:7px;font-weight:650;font-size:.81rem;padding:4px 8px;background:var(--mint);color:var(--green2)}
+.tag.b{background:#fff1da;color:#875218}
+#dialogError{margin:0 20px 12px;flex:none}
+#previewMobile{display:none}
+.deskHint{font-size:.93rem;color:var(--muted)}
+@media(min-width:741px){
+ main:has(.cols) .actionbar{position:sticky;bottom:0;z-index:3;background:var(--bg);padding:12px 0;margin-top:10px}
+ .cols .plans:has(.plan:only-child) .plan{gap:21px}
+ .boardActions{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin-top:15px;padding:14px 0;z-index:4}
+ .playhead .stack{gap:10px}
+ .playhead{padding-block:18px}
+ .playhead .progress{max-width:360px}
+ .entry .preview{position:sticky;top:0}
+ #toast{bottom:94px}
+}
+@media(min-width:741px) and (max-height:885px){
+ nav{min-height:64px}
+ #main{padding-top:18px}
+ .hero:not(.playhead){padding-block:18px 19px}
+ .hero:not(.playhead) h1{font-size:2.68rem;margin:6px 0 8px}
+ .cols{margin-top:16px}
+ .cols .panel{padding-block:16px 18px}
+ .cols .panelhead{margin-bottom:11px}
+ .cols .people{gap:9px}
+ .cols .namebox{min-height:50px;padding-block:4px}
+ .cols .plans:has(.plan:only-child) .plan{gap:16px}
+}
+@media(hover:hover){
+ button:not(:disabled):hover{background:#eff3ed}
+ .primary:hover:not(:disabled),.count .active:hover:not(:disabled){background:var(--green2)}
+ .destruct:hover:not(:disabled){background:#913129}
+ .playhead .primary:hover:not(:disabled){background:#ffe2a5}
+ .playhead .outline:hover:not(:disabled){background:#ffffff30}
+ .hist:hover,.ledger tbody tr:hover{background:#fbfaf5}
+}
+@media(max-width:950px){
+ :root{--pad:18px}
+ .wrap{width:95%}
+ .cols{gap:15px}
+ .plan{padding:14px}
+ .hero{padding-left:27px}
+ .totals>div{padding:0 15px}
+ .panelhead .section{gap:8px}
+ .panelhead h2{font-size:1.2rem}
+ .panelhead .link{font-size:.9rem;gap:4px}
+ .art{right:-4%}
+ .dhead,.dfoot,.dbody{padding-inline:18px}
+ .entry{gap:16px}
+ .ranklist{gap:5px}
+}
+@media(max-width:740px){
+ .groupTabs,.groupList{gap:6px}
+ .groupList button{padding:7px 6px;flex:1 0 76px;min-width:0;font-size:.93rem;justify-content:center;text-align:center;max-width:none}
+ .groupList small{font-size:.76rem}
+ .groupTabs .outline{padding-inline:9px;max-width:44px}
+ .groupTabs .outline span{display:none}
+ .groupTabs.one .outline{max-width:none}
+ .groupTabs.one .outline span{display:block}
+ :root{--r:18px;--pad:16px}
+ .wrap{width:calc(100% - 28px)}
+ nav{min-height:61px}
+ .logo{width:36px;height:38px}
+ .brand{gap:7px;font-size:1.28rem}
+ .navtools{gap:1px}
+ .navtools button{font-size:.9rem;gap:6px;padding-inline:8px}
+ .navtools .icon{margin-right:-6px}
+ #main{padding-top:14px;padding-bottom:16px}
+ .hero{padding:18px 19px 20px;border-radius:19px}
+ .hero h1{font-size:clamp(1.75rem,6.9vw,2.35rem);margin:8px 0}
+ .date{font-size:.81rem}
+ .date .ico{width:16px;height:16px}
+ .summary{gap:8px;font-size:.87rem}
+ .art{max-width:none;width:310px;right:-36px;top:9%;height:100%}
+ .cols{margin-top:14px;gap:14px;grid-template-columns:1fr}
+ .panel{padding:12px var(--pad) 16px}
+ .panelhead{margin-bottom:10px}
+ .panelhead .section>.ico{width:21px}
+ .count button{min-height:44px;min-width:44px}
+ .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .namebox{min-width:0;gap:8px;padding:4px 9px;min-height:52px}
+ .namebox input{font-size:1rem}
+ .namesHint{font-size:.81rem}
+ .rename{margin-block:-6px -5px}
+ .namebox .ico{width:14px;height:14px}
+ .badge{width:30px;height:30px}
+ .plan{gap:8px;padding:10px 13px 12px}
+ .planend{padding-top:5px}
+ .planhead h3{font-size:1rem}
+ .game .row{gap:9px}
+ .step{grid-template-columns:44px 49px 44px}
+ .step .icon{min-height:44px}
+ .mini{width:37px;height:42px}
+ .actionbar{position:sticky;bottom:0;z-index:3;padding:12px 14px calc(12px + var(--safe));margin:14px -14px -16px;background:#fffefbf7;border-top:1px solid var(--line);box-shadow:0 -3px 18px #183d2a07}
+ .actionbar .primary{flex:1;min-width:0;padding:0 10px;gap:9px}
+ .actionbar .autosave{display:none}
+ .deskHint{display:none}
+ #toast{bottom:calc(88px + var(--safe));padding:10px 16px;font-size:.88rem}
+ .dhead{padding:11px 16px}
+ .dbody{padding:16px}
+ .dhead h2{font-size:1.21rem}
+ .dfoot{padding:12px 16px calc(12px + var(--safe))}
+ .dfoot button{padding-inline:10px}
+ .dfoot .primary{padding:0 12px;flex:1}
+ dialog,dialog.medium,dialog.wide{width:100%;max-width:100%;max-height:96vh;max-height:96dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+ .entry{grid-template-columns:1fr}
+ .entry .preview{display:none}
+ #previewMobile{display:flex;gap:6px;justify-content:space-around;flex-wrap:wrap;font-size:.9rem;width:100%;padding:6px 0 9px}
+ #previewMobile .badge{height:23px;width:23px}
+ #previewMobile .row{gap:4px}
+ .entryfoot{flex-wrap:wrap;gap:5px;padding-top:5px}
+ .tile{padding:10px;gap:6px;min-height:74px}
+ .stack{gap:12px}
+ .ranklist button{min-width:49px}
+ .playhead{padding:13px 16px;display:block}
+ .playhead .stack{gap:8px;grid-template-columns:auto 1fr;align-items:center}
+ .playhead .date{grid-column:2;grid-row:1;justify-self:end}
+ .playhead .date .ico{display:none}
+ .playhead h1{grid-column:1;grid-row:1}
+ .playhead .progress,.playhead .summary{grid-column:1/-1}
+ .playhead .date{font-size:.81rem}
+ .playhead h1{font-size:1.38rem;margin:0}
+ .playhead>.row{margin-top:10px}
+ .playhead>.row button{flex:1}
+ .playhead .summary{font-size:.87rem}
+ .playhead .row>button{min-height:44px;padding-inline:12px}
+ .playhead .row>button.primary{flex:1}
+ .totals{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:9px 0 12px}
+ .totals>div{padding:9px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px}
+ .totals .badge{width:24px;height:24px}
+ .totals .player{gap:6px}
+ .totals .rename .ico{width:12px;height:12px}
+ .totals .statbar{width:100%;margin:2px 0}
+ .totals>div small{width:100%}
+ .totals .balance{font-size:1.13rem}
+ .totals>div:nth-child(3){border-left:0}
+ .totals>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .totals .player{font-size:.95rem}
+ .balance{font-size:1.3rem;margin-top:2px}
+ .statbar{margin:6px 0 2px;height:5px}
+ .totals small{font-size:.82rem}
+ .tools{gap:8px;margin-bottom:9px;margin-top:6px!important}
+ .tabs button{min-height:44px}
+ .tabs{gap:6px}
+ .tabs button{font-size:.95rem;gap:6px;padding:0 6px}
+ .tools select{font-size:1rem;padding:6px}
+ .ledger .badge{display:none}
+ .ledger th:first-child{width:60px}
+ .ledger td:first-child{font-size:.82rem}
+ .ledger th:last-child{width:18px}
+ .ledger th:last-child,.ledger td:last-child{padding:0}
+ .ledger .icon{padding-right:3px}
+ .ledger .icon .ico{width:16px}
+ .ledger td,.ledger th{padding:10px 3px;font-size:.82rem}
+ .ledger th:first-child,.ledger td:first-child{padding-left:8px}
+ .ledger td strong{font-size:.89rem}
+ .ledger small{font-size:.75rem}
+ .ledger .player{display:block}
+ .stats td,.stats th{font-size:.87rem;padding:11px 9px}
+ .stats .player{gap:6px;max-width:120px}
+ .stats .badge{display:none}
+ .stats table{min-width:0}
+ .stats .compact{display:block}
+ .stats .large{display:none}
+ .stats td,.stats th{padding:11px 5px}
+ .stats .player{min-width:0}
+ .stats td:first-child,.stats th:first-child{padding-left:10px;max-width:98px}
+ .stats td:last-child,.stats th:last-child{padding-right:10px}
+ .stats td strong{font-size:.93rem}
+ .stats h3{padding:14px 12px}
+ .stats .hint{padding:10px 12px}
+ .groupTabs{margin-bottom:10px}
+ .tickbar{max-width:48%}
+}
+@media(max-width:420px){
+ .rateFields,.rates{gap:10px}
+ .rates.four{gap:7px}
+ .rates.four input{padding-inline:6px}
+ .rateFields .note{padding:9px 11px;font-size:.87rem}
+ .rateFields .hint{font-size:.84rem}
+ .rates label{font-size:.88rem;gap:4px}
+ .namebox .ico{width:13px;height:13px}
+ .namebox{gap:6px;padding:4px 7px}
+ .namebox .badge{width:27px;height:27px}
+ .art{right:-35px;width:265px;top:5%}
+ .panelhead h2{font-size:1.12rem}
+ .navtools .vline{display:none}
+ .tabs button .ico{display:none}
+}
+@media(max-width:360px){
+ .playhead .date{grid-column:1/-1;grid-row:auto;justify-self:start}
+ .totals>div{padding-inline:9px}
+ .art{right:-34px;width:197px;top:6%}
+ .ledger th:last-child{width:0}
+ .ledger .icon .ico{display:none}
+ .stats td,.stats th{font-size:.81rem;padding-inline:3px}
+ .summary{gap:5px;font-size:.8rem}
+ .hero{padding-inline:14px}
+ .date{font-size:.77rem}
+ .panelhead .section>.ico{display:none}
+ .game .row{gap:5px}
+ .game .mini{width:28px}
+ .step{grid-template-columns:44px 42px 44px}
+ .chiline .badge,.namebox .ico,.rename .ico,.namebox .badge{display:none}
+ .namebox .badge{width:24px;height:24px}
+ #peopleForm .panelhead h2{font-size:1rem}
+ .count button{min-width:41px}
+ .tabs button{padding:0 3px;font-size:.88rem}
+ .plans .link{font-size:.83rem}
+ .tile{padding:8px}
+ .gameopts button{font-size:.93rem}
+}
+@media(max-height:530px) and (orientation:landscape){
+ dialog,dialog.wide,dialog.medium{max-height:100dvh;border-radius:12px}
+ .dhead,.dfoot{padding-block:4px}
+ .dbody{padding-block:10px}
+ #previewMobile{display:none}
+ .actionbar{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<path id="spade" d="M12 1C8 5.6 1.4 9.3 1.4 14a5.5 5.5 0 0 0 9.6 3.6c-.2 2.1-1.5 3.8-3.3 5.2h8.6c-1.8-1.4-3.1-3.1-3.3-5.2a5.5 5.5 0 0 0 9.6-3.6C22.6 9.3 16 5.6 12 1Z"/>
+<path id="heart" d="M12 22C9 19 1 13.4 1 7.7 1 1.4 8.2-.4 12 5 15.8-.4 23 1.4 23 7.7c0 5.7-8 11.3-11 14.3Z"/>
+<path id="club" d="M12 1a5.4 5.4 0 0 1 3.7 9.4A5.4 5.4 0 1 1 13 18c.3 2 1.9 3.7 3.4 4.8H7.6C9.1 21.7 10.7 20 11 18a5.4 5.4 0 1 1-2.7-7.6A5.4 5.4 0 0 1 12 1Z"/>
+<path id="diamond" d="M12 0 21 12 12 24 3 12Z"/>
+<path id="star" d="M0-13Q1.4-1.6 10 0Q1.4 1.6 0 13Q-1.4 1.6-10 0Q-1.4-1.6 0-13"/>
+<linearGradient id="ivory" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fffef6"/><stop offset="1" stop-color="#f7efd9"/></linearGradient>
+<filter id="shade" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#042921" flood-opacity=".26"/></filter>
+</defs></svg>
+<header class="navbar"><nav class="wrap between" id="nav"></nav></header>
+<div class="wrap livebar" id="livebar" hidden><span id="network" role="status">Đang kết nối…</span><button class="link" id="invite" data-do="invite" hidden>Mã QR kết nối</button></div>
+<div id="warning" class="wrap alert" role="alert" hidden></div>
+<main class="wrap" id="main"><p class="note">Mở Sổ Bài trong trình duyệt có bật JavaScript. Nếu ứng dụng Tệp chỉ hiện bản xem trước, hãy mở trang này qua Safari từ một địa chỉ web.</p></main>
+<dialog id="modal" aria-labelledby="dtitle"></dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" hidden id="restoreFile" accept="application/json,.json">
+<script>
+"use strict";
+const $=s=>document.querySelector(s)
+const $$=s=>Array.from(document.querySelectorAll(s))
+const main=$("#main"),modal=$("#modal"),ask=$("#confirmBox")
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const clone=x=>JSON.parse(JSON.stringify(x))
+const icons={
+ history:'<path d="M3 4v5h5M3.5 9a9 9 0 1 1 .1 6M12 7v5l3 2"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1 .6-1.6 1-1.6 2.2M12 17h.01"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/>',
+ stack:'<path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+ edit:'<path d="m14 6 4 4M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',next:'<path d="m9 6 6 6-6 6"/>',
+ swap:'<path d="M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ save:'<path d="M12 2 4 5v6c0 5 3 8.5 8 11 5-2.5 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/>',
+ coins:'<ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v4q0 3 7 3m7-7v3M2 10v4q0 3 7 3"/><circle cx="16" cy="15.5" r="6"/>',
+ bars:'<path d="M4 3v18h17M9 16v-5m5 5V5m5 11V9"/>',
+ grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
+ gear:'<path d="M3 6h5m5 0h8M3 12h11m5 0h2M3 18h2m5 0h11"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="7.5" cy="18" r="2.5"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+ upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',
+ menu:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+}
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ico">${icons[k]}</svg>`
+const suits=["spade","heart","club","diamond"]
+const badge=i=>`<span class="badge s${i}" aria-hidden="true"><svg class="suit" viewBox="0 0 24 24" fill="currentColor"><use href="#${suits[i]}"/></svg></span>`
+const logo=`<svg class="logo" viewBox="0 0 50 50" aria-hidden="true"><g transform="translate(4 12) rotate(-16)"><rect width="27" height="36" rx="5" fill="#0b6350"/><use href="#spade" fill="white" transform="translate(3 6) scale(.78)"/></g><g transform="translate(21 4) rotate(14)"><rect width="27" height="37" rx="5" fill="#fffff9" stroke="#fff" stroke-width="5"/><rect width="27" height="37" rx="5" fill="#fffff9" stroke="#0a5343" stroke-width="2.5"/><use href="#heart" fill="#dc5142" transform="translate(5 10) scale(.72)"/></g></svg>`
+function illustration(){
+ const card=(s,x,y,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})" filter="url(#shade)">
+ <rect width="106" height="151" rx="10" fill="url(#ivory)" stroke="#e8dbb9"/>
+ <rect x="5" y="5" width="96" height="141" rx="6" fill="none" stroke="#c1a875" stroke-opacity=".62"/>
+ <g fill="${c}"><text x="10" y="27" font-family="Georgia,serif" font-size="23" font-weight="bold">A</text>
+ <use href="#${s}" transform="translate(10 30) scale(.68)"/><use href="#${s}" transform="translate(25 46) scale(2.32)"/></g></g>`
+ return `<svg class="art" viewBox="0 0 540 180" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+ <g stroke="#f2d494" stroke-width=".8" fill="none" opacity=".24">
+ ${Array.from({length:13},(_,i)=>`<path d="M${-180+i*22} 240 Q235 ${120-i*11} 350 ${130-i*9} T 642 ${-100+i*14}"/>`).join("")}</g>
+ <g fill="#f5d38b">${[[172,74,1],[121,117,.53],[485,49,.9],[440,29,.45],[500,134,.6],[218,25,.42],[152,45,.26],[106,81,.3],[462,94,.33],[510,68,.25]].map(([x,y,k])=>`<use href="#star" transform="translate(${x} ${y}) scale(${k})"/>`).join("")}</g>
+ <g transform="translate(-6 10)">
+ ${card("club",196,77,-29,"#193f37")}${card("diamond",252,36,-12,"#d04434")}${card("spade",318,14,7,"#193f37")}${card("heart",385,29,23,"#da4d3e")}
+ </g></svg>`
+}
+const mini=k=>`<svg class="mini" viewBox="0 0 48 49" aria-hidden="true"><g transform="translate(3 9) rotate(-12 14 18)"><rect width="26" height="35" rx="4" fill="${k==='t'?'#e7624d':'#208b75'}"/><path d="M4 4h18v27H4Z" fill="none" stroke="white" opacity=".7"/></g><g transform="translate(14 6) rotate(12 14 18)"><rect width="27" height="36" rx="4" fill="#fffef7" stroke="#244e42" stroke-width="1.6"/><g fill="${k==='t'?'#dc4d3b':'#125a48'}"><use href="${k==='t'?'#heart':'#spade'}" transform="translate(5 10) scale(.71)"/><circle cx="5" cy="5" r="1.3"/><circle cx="22" cy="31" r="1.3"/></g></g></svg>`
+const btn=(act,txt,cls="",label="",extra="")=>`<button type="button" data-do="${act}" class="${cls}" ${label?`aria-label="${esc(label)}" title="${esc(label)}"`:""} ${extra}>${txt}</button>`
+const ib=(act,ic,name,cls="")=>btn(act,icon(ic),"icon "+cls,name)
+const choice=(act,txt,on,cls="")=>btn(act,txt,cls+(on?" active":""),"",`aria-pressed="${on}"`)
+const head=(ic,title)=>`<h2 class="section">${icon(ic)}${title}</h2>`
+const fmt=n=>n.toLocaleString("vi-VN")
+const signed=n=>n>0?"+"+fmt(n):n<0?"−"+fmt(-n):"0"
+const tone=n=>n>0?"win":n<0?"loss":"even"
+const money=(n,css="")=>`<strong class="${tone(n)} ${css}">${signed(n)}</strong>`
+const sum=arr=>arr.reduce((a,b)=>a+b,0)
+const date=(d,full=false)=>new Date(d).toLocaleDateString("vi-VN",full?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"2-digit",month:"2-digit",year:"numeric"})
+const stamp=d=>date(d)+" · "+new Date(d).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})
+const games={t:"Tá lả",b:"Binh"}
+const rates={nhi:10,ba:20,bet:30,mom:40,u:50,den:50,chot:40,tang:10,chi:10}
+const rateNames={nhi:"Nhì",ba:"Ba",bet:"Bét",mom:"Móm",u:"Ù / người",den:"Đền làng / người",chot:"Cây chốt đầu",tang:"Tăng mỗi cây sau",chi:"Mỗi chi Binh"}
+const ranks=["nhat","nhi","ba","bet"]
+const rankName={nhat:"Nhất",nhi:"Nhì",ba:"Ba",bet:"Bét",mom:"Móm"}
+const plNames=["Người A","Người B","Người C","Người D"]
+const basePlan=()=>({t:12,b:12,first:"t"})
+const defaults=()=>({names:["","","",""],plans:[basePlan()],rates:{...rates},hands:[]})
+const order=p=>p.first==="t"?["t","b"]:["b","t"]
+const size=p=>p.t+p.b
+const planned=s=>sum(s.plans.map(size))
+const count=(s,r,k)=>s.hands.filter(h=>h.round===r&&(!k||h.game===k)).length
+const nextGame=s=>{
+ for(const [round,p] of s.plans.entries())for(const game of order(p))if(count(s,round,game)<p[game])return {round,game}
+ return null
+}
+const pairs=n=>Array.from({length:n},(_,i)=>Array.from({length:n-i-1},(_,k)=>[i,i+1+k])).flat()
+const validInt=(v,lo,hi)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi
+const who=(s,i)=>`<span class="player">${badge(i)}<span>${esc(s.names[i])}</span></span>`
+function score(s,h){
+ const n=s.names.length,r=s.rates,a=Array(n).fill(0),lines=[],labels=Array(n).fill(""),chi=Array(n).fill(0)
+ const ok=i=>validInt(i,0,n-1)
+ const pay=(i,j,v,note)=>{a[i]-=v;a[j]+=v;lines.push({i,j,v,note})}
+ let error=""
+ if(h.game==="t"){
+  if(h.mode==="rank"){
+   const win=h.ranks.indexOf("nhat"),normal=h.ranks.filter(k=>k!=="mom")
+   if(h.ranks.length!==n||h.ranks.some(k=>![...ranks.slice(0,n),"mom"].includes(k)))error="Chọn hạng cho từng người chơi."
+   else if(win<0)error="Cần có một người về nhất."
+   else if(new Set(normal).size!==normal.length||ranks.slice(0,normal.length).some(k=>!normal.includes(k)))error="Xếp hạng liên tiếp từ Nhất. Người móm đứng sau cùng."
+   h.ranks.forEach((k,i)=>{
+    if(k)labels[i]=rankName[k]
+    if(k&&k!=="nhat"&&Object.hasOwn(r,k)){
+     if(ok(win))pay(i,win,r[k],rankName[k])
+     else a[i]-=r[k]
+    }
+   })
+  }else if(h.mode==="u"||h.mode==="den"){
+   const j=h.person,u=h.mode==="u"
+   if(!ok(j))error=u?"Chọn người ù.":"Chọn người đền làng."
+   else for(let i=0;i<n;i++){
+    labels[i]=i===j?(u?"Ù":"Đền"):(u?"Thua ù":"Nhận đền")
+    if(i!==j)pay(u?i:j,u?j:i,u?r.u:r.den,u?"Ù":"Đền làng")
+   }
+  }else error="Kiểu ván không hợp lệ."
+  h.chots.forEach(([i,j],k)=>{
+   if(!ok(i)||!ok(j)||i===j)error="Chọn hai người khác nhau cho cây chốt "+(k+1)+"."
+   else pay(i,j,r.chot+k*r.tang,"Chốt "+(k+1))
+  })
+ }else if(h.game==="b"){
+  const byPair=h.mode==="pair",ps=pairs(n)
+  if((!byPair&&h.mode!=="net")||h.values.length!==(byPair?ps.length:n)||h.values.some(v=>!validInt(v,-9999,9999)))error="Nhập số chi nguyên từ −9.999 đến 9.999."
+  else if(byPair){
+   ps.forEach(([i,j],k)=>{
+    const v=h.values[k]
+    chi[i]+=v;chi[j]-=v
+    if(v)pay(v>0?j:i,v>0?i:j,Math.abs(v)*r.chi,fmt(Math.abs(v))+" chi")
+   })
+  }else{
+   h.values.forEach((v,i)=>{chi[i]=v;a[i]=v*r.chi})
+   if(sum(chi))error=`Đang lệch ${signed(sum(chi))} chi. Điều chỉnh để tổng bằng 0.`
+  }
+  chi.forEach((v,i)=>labels[i]=signed(v)+" chi")
+ }else error="Trò chơi không hợp lệ."
+ if(!error&&(sum(a)!==0||!a.every(Number.isSafeInteger)))error="Tổng tiền chưa cân bằng. Hãy kiểm tra lại ván."
+ return {a,labels,lines,chi,error}
+}
+function aggregate(s,hands){
+ const saved=hands.map(h=>score(s,h))
+ return s.names.map((_,i)=>{
+  const values=saved.map(v=>v.a[i])
+  const totalFor=g=>sum(values.filter((v,k)=>hands[k].game===g))
+  const occurrences=k=>saved.filter(v=>v.labels[i]===k).length
+  return {i,total:sum(values),t:totalFor("t"),b:totalFor("b"),win:values.filter(v=>v>0).length,loss:values.filter(v=>v<0).length,tie:values.filter(v=>v===0).length,chi:sum(saved.map(v=>v.chi[i])),first:occurrences("Nhất"),u:occurrences("Ù"),mom:occurrences("Móm"),den:occurrences("Đền"),eat:sum(hands.map(h=>h.game==="t"?h.chots.filter(c=>c[1]===i).length:0)),lost:sum(hands.map(h=>h.game==="t"?h.chots.filter(c=>c[0]===i).length:0))}
+ })
+}
+function transfers(stats){
+ const sort=(x,y)=>y.left-x.left
+ const side=sign=>stats.filter(x=>sign*x.total>0).map(x=>({i:x.i,left:Math.abs(x.total)})).sort(sort)
+ const debt=side(-1),credit=side(1),out=[]
+ for(const d of debt)while(d.left>0){
+  const c=credit.find(x=>x.left===d.left)||credit.find(x=>x.left>0)
+  if(!c)throw Error("Số dư không khớp")
+  const v=Math.min(c.left,d.left)
+  d.left-=v;c.left-=v
+  out.push({i:d.i,j:c.i,v,note:""})
+ }
+ return out
+}
+const key="soBai.local.v1"
+const shared=document.documentElement.dataset.shared==="1"
+const paused=new Map()
+let db={version:1,active:null,sessions:[]},draft,editing=false,tab="ledger",filter=-1,entry=null,dialogType="",timer,prior=null,storageReady=true,baseline=null
+let spareNames=[]
+const current=()=>db.sessions.find(s=>s.id===db.active)
+const uid=()=>Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)
+function configError(s){
+ if(!Array.isArray(s.names)||!validInt(s.names.length,2,4)||s.names.some(x=>typeof x!=="string"||!x.trim()||x.length>24))return "Nhập tên cho từng người, tối đa 24 ký tự."
+ if(new Set(s.names.map(x=>x.trim().normalize().toLocaleLowerCase("vi"))).size!==s.names.length)return "Dùng tên khác nhau để phân biệt người chơi."
+ if(!Array.isArray(s.plans)||!s.plans.length||s.plans.some(p=>!validInt(p.t,0,999)||!validInt(p.b,0,999)||!["t","b"].includes(p.first)||!size(p)))return "Mỗi vòng cần ít nhất 1 ván. Mỗi trò có thể đặt từ 0 đến 999 ván."
+ if(s.plans.some((p,r)=>["t","b"].some(g=>count(s,r,g)>p[g])))return "Số ván dự kiến phải đủ cho các ván đã lưu."
+ if(!s.rates||Object.keys(rates).some(k=>!validInt(s.rates[k],0,100000000)))return "Mỗi mức tiền phải là số nguyên từ 0 đến 100.000.000 đồng."
+ return ""
+}
+function validate(data){
+ if(data.version!==1||!Array.isArray(data.sessions))throw Error()
+ const ids=new Set()
+ for(const s of data.sessions){
+  if(s.group!==undefined&&(typeof s.group!=="string"||s.group.length>32))throw Error()
+  if(typeof s.id!=="string"||!s.id||ids.has(s.id)||!Number.isFinite(new Date(s.created).getTime())||!Array.isArray(s.hands)||configError(s))throw Error()
+  ids.add(s.id)
+  for(const h of s.hands){
+   if(!validInt(h.round,0,s.plans.length-1)||!["b","t"].includes(h.game))throw Error()
+   if(h.game==="t"&&(!Array.isArray(h.chots)||h.chots.some(c=>!Array.isArray(c)||c.length!==2)||(h.mode==="rank"&&(!Array.isArray(h.ranks)||h.ranks.some(x=>typeof x!=="string")))))throw Error()
+   if(h.game==="b"&&!Array.isArray(h.values))throw Error()
+   if(score(s,h).error)throw Error()
+  }
+  if(aggregate(s,s.hands).some(x=>!Number.isSafeInteger(x.total)))throw Error()
+ }
+ return data
+}
+function warn(txt){$("#warning").textContent=txt;$("#warning").hidden=false}
+if(!shared)try{
+ baseline=localStorage.getItem(key)
+ if(baseline)db=validate(JSON.parse(baseline))
+}catch{
+ storageReady=false
+ warn("Không đọc được bộ nhớ trình duyệt. Dữ liệu mới chỉ giữ trong tab này. Hãy tải bản sao trong Lịch sử.")
+}
+function persist(){
+ if(shared){queueSave();return}
+ if(!storageReady)return
+ try{
+  if(localStorage.getItem(key)!==baseline)throw Error()
+  const raw=JSON.stringify(db)
+  localStorage.setItem(key,raw);baseline=raw
+ }catch{
+  storageReady=false
+  warn("Chưa lưu được vào máy. Bộ nhớ có thể đầy hoặc sổ đã thay đổi ở tab khác. Vào Lịch sử để tải bản sao trước khi đóng.")
+ }
+}
+function toast(msg){
+ clearTimeout(timer)
+ const el=$("#toast")
+ el.textContent=msg;el.hidden=false
+ timer=setTimeout(()=>el.hidden=true,2800)
+}
+function errorText(txt,target="#dialogError"){
+ const e=$(target)
+ if(e){e.hidden=!txt;e.textContent=txt}
+}
+function show(type,heading,body,footer="",cls=""){
+ dialogType=type
+ modal.className=cls
+ modal.innerHTML=`<div class="dhead between"><h2 id="dtitle">${heading}</h2>${ib("close","close","Đóng")}</div>
+ <div class="dbody">${body}</div><div role="alert" class="alert" id="dialogError" hidden></div>${footer?`<div class="dfoot ${type==="entry"?"entryfoot":""}">${footer}</div>`:""}`
+ if(!modal.open)modal.showModal()
+ $(".dbody").scrollTop=0
+}
+function hide(){modal.close();dialogType="";entry=null}
+function confirmAction(title,txt,action,ok,red=true){
+ ask.innerHTML=`<div class="dhead"><h2 id="confirmTitle">${esc(title)}</h2></div><div class="dbody"><p>${esc(txt)}</p></div><div class="dfoot">${btn("no","Quay lại","outline")}${btn("yes",esc(action),red?"destruct":"primary")}</div>`
+ ask.showModal()
+ ask.querySelector('[data-do="yes"]').onclick=()=>{ask.close();ok()}
+ ask.querySelector('[data-do="no"]').onclick=()=>ask.close()
+}
+function closeModal(){
+ if(dialogType==="entry"&&entry.dirty)confirmAction("Bỏ thay đổi?","Ván đang nhập chưa được lưu.","Bỏ thay đổi",hide)
+ else hide()
+}
+modal.addEventListener("cancel",e=>{e.preventDefault();closeModal()})
+const stored=()=>`<span class="row autosave">${icon("save")}${shared?"Lưu trên máy chủ của bàn chơi":storageReady?"Tự động lưu trên thiết bị này":"Chỉ lưu trong tab này"}</span>`
+const groupName=s=>s.group||"Nhóm "+(db.sessions.length-db.sessions.indexOf(s))
+const normalized=x=>x.trim().normalize().toLocaleLowerCase("vi")
+function nextGroup(){
+ let i=1
+ while(db.sessions.some(s=>!s.closed&&normalized(groupName(s))==="nhóm "+i))i++
+ return "Nhóm "+i
+}
+function groupError(){
+ draft.group=draft.group?.trim()||nextGroup()
+ return db.sessions.some(s=>!s.closed&&s.id!==draft.id&&normalized(groupName(s))===normalized(draft.group))?"Tên nhóm đang được dùng. Hãy chọn tên khác.":""
+}
+function groupField(){
+ draft.group=draft.group||nextGroup()
+ return `<label class="groupField">Tên nhóm<input id="groupName" value="${esc(draft.group)}" maxlength="32" placeholder="Tên nhóm" autocomplete="off"></label>`
+}
+function groupTabs(s){
+ const groups=db.sessions.filter(v=>!v.closed||v===s).reverse()
+ const list=groups.map(v=>choice("session:"+db.sessions.indexOf(v),`<span>${esc(groupName(v))}<small>${v.closed?"Đã chốt":paused.has(v.id)?"Đang nhập":v.hands.length+"/"+planned(v)+" ván"}</small></span>`,v===s)).join("")
+ return `<div class="groupTabs ${groups.length<2?"one":""}"><div class="groupList">${list}</div>${groups.length>1?ib("overview","bars","Xem tất cả nhóm","outline"):""}${btn("addGroup",icon("plus")+"<span>Thêm nhóm</span>","outline","Thêm nhóm")}</div>`
+}
+function overview(){
+ const html=db.sessions.filter(s=>!s.closed).reverse().map(s=>`<section class="stack plan"><div class="between"><h3 class="groupTitle">${esc(groupName(s))}</h3>${btn("session:"+db.sessions.indexOf(s),"Mở nhóm"+icon("next"),"soft")}</div><small>${s.hands.length} / ${planned(s)} ván</small>${aggregate(s,s.hands).sort((a,b)=>b.total-a.total).map(x=>`<div class="moneyline">${who(s,x.i)}${money(x.total)}</div>`).join("")}</section>`).join("")
+ if(dialogType==="overview"&&modal.open){$("#overview").innerHTML=html||"Không còn nhóm đang chơi.";return}
+ show("overview","Các nhóm đang chơi",`<div id="overview" class="stack">${html}</div>`,"","medium")
+}
+function namesForm(){
+ const locked=editing&&draft.hands.length
+ return `<div class="between panelhead">${head("users","Tên người chơi")}${locked?`<small>${draft.names.length} người</small>`:`<div class="segment count" aria-label="Số người chơi">${[2,3,4].map(n=>btn("seats:"+n,n,draft.names.length===n?"active":"","Chơi "+n+" người",`aria-pressed="${n===draft.names.length}"`)).join("")}</div>`}</div>
+ <div class="people">${draft.names.map((v,i)=>`<label class="namebox">${badge(i)}<input autocomplete="off" autocapitalize="words" enterkeyhint="${i===draft.names.length-1?"done":"next"}" data-name="${i}" aria-label="Tên người chơi ${i+1}" maxlength="24" value="${esc(v)}" placeholder="Tên người ${i+1}">${icon("edit")}</label>`).join("")}</div>
+ ${editing?"":'<p class="namesHint">Để trống để dùng tên mặc định.</p>'}`
+}
+function stepper(id,v,lo,hi,aria,disabled=false){
+ const stop=disabled?"disabled":""
+ return `<div class="step">${btn(`step:${id}:-1`,icon("minus"),"icon","Giảm "+aria,stop||v<=lo?"disabled":"")}
+ <input type="number" inputmode="numeric" step="1" aria-label="${esc(aria)}" min="${lo}" max="${hi}" data-num="${id}" value="${Number.isFinite(v)?v:""}" ${stop}>
+ ${btn(`step:${id}:1`,icon("plus"),"icon","Tăng "+aria,stop||v>=hi?"disabled":"")}</div>`
+}
+function gridTicks(p){
+ if(!size(p)||!validInt(p.t,0,999)||!validInt(p.b,0,999))return ""
+ return order(p).map(g=>Array.from({length:p[g]>0?Math.max(1,Math.round(p[g]*Math.min(1,32/size(p)))):0},()=>`<span class="${g}"></span>`).join("")).join("")
+}
+function roundsForm(){
+ return `<div class="between panelhead">${head("stack","Vòng chơi")}${btn("addPlan",icon("plus")+"Thêm vòng","link")}</div><div class="stack plans">${draft.plans.map((p,r)=>`<section class="plan">
+ <div class="between planhead"><h3>Vòng ${r+1}</h3><div class="row"><span data-sub="${r}" class="amount">${size(p)||0} ván</span>${draft.plans.length>1&&!count(draft,r)?ib("removePlan:"+r,"trash","Bỏ vòng "+(r+1),"danger"):""}</div></div>
+ ${order(p).map(g=>`<div class="game"><span class="row">${mini(g)}${games[g]}</span>${stepper("p"+r+g,p[g],count(draft,r,g),999,`số ván ${games[g]} vòng ${r+1}`)}</div>`).join("")}
+ <div class="between planend"><div class="tickbar" aria-hidden="true" data-ticks="${r}">${gridTicks(p)}</div>${btn("swap:"+r,icon("swap")+"Đổi thứ tự","link")}</div></section>`).join("")}</div>`
+}
+function summary(){
+ return `<span>${draft.names.length} người</span><i class="dot"></i><span>${draft.plans.length} vòng</span><i class="dot"></i><span>${fmt(planned(draft)||0)} ván</span>`
+}
+function setup(){
+ main.innerHTML=`<div class="hero">${illustration()}<div class="row date">${icon("cal")}${date(Date.now(),true)}</div><h1>Buổi chơi mới</h1><div id="summary" class="summary">${summary()}</div></div>
+ <div class="cols"><section class="box panel">${groupField()}<div id="peopleForm" style="margin-top:12px">${namesForm()}</div></section><section class="box panel" id="roundsForm">${roundsForm()}</section></div>
+ <div id="setupError" class="alert" role="alert" hidden></div>
+ <div class="actionbar">${prior?btn("backSession","Quay lại","outline"):stored()}${btn("rates","Đặt mức tiền"+icon("right"),"primary")}</div>`
+}
+function changePlan(){
+ $("#roundsForm").innerHTML=roundsForm()
+ updateSummary()
+}
+function updateSummary(){
+ if($("#summary"))$("#summary").innerHTML=summary()
+ for(const [i,p] of draft.plans.entries()){
+  const el=$(`[data-sub="${i}"]`)
+  if(el)el.textContent=(size(p)||0)+" ván"
+  const ticks=$(`[data-ticks="${i}"]`)
+  if(ticks)ticks.innerHTML=gridTicks(p)
+ }
+}
+function ratesForm(){
+ const group=ks=>`<div class="rates ${ks.length===1?"single":ks.length===4?"four":""}">${ks.map(k=>`<label>${rateNames[k]}<input value="${Number.isFinite(draft.rates[k])?draft.rates[k]:""}" type="number" step="1" min="0" max="100000000" inputmode="numeric" data-rate="${k}"></label>`).join("")}</div>`
+ return `<div class="stack rateFields"><div class="between"><h3>Tá lả</h3><small>Đơn vị · đồng</small></div>${group(["nhi","ba","bet","mom"])}
+ <p class="note" id="winnerInfo"></p>
+ ${group(["u","den"])}${group(["chot","tang"])}
+ <p class="hint" id="chotInfo"></p><div class="ruleline"></div>${group(["chi"])}</div>`
+}
+function rateInfo(){
+ const r=draft.rates
+ $("#winnerInfo").textContent=`Nhất nhận tổng tiền hạng, ${fmt(sum(ranks.slice(1,draft.names.length).map(k=>r[k]))||0)} đồng nếu không ai móm. Móm thay cho hạng cuối.`
+ $("#chotInfo").textContent=`Người mất trả cho người ăn. Ba cây đầu mỗi ván là ${[0,1,2].map(k=>fmt((r.chot+k*r.tang)||0)).join(" · ")} đồng.`
+}
+function openRates(){
+ const names=draft.names.map((v,i)=>v.trim()||plNames[i])
+ const error=configError({...draft,names,rates})||groupError()
+ errorText(error,"#setupError")
+ if(error){$("#setupError").scrollIntoView({block:"center"});return}
+ draft.names=names
+ $("#peopleForm").innerHTML=namesForm()
+ show("rates","Mức tiền · "+esc(draft.group),`<div class="stack"><div class="setupNames">${names.map((_,i)=>who(draft,i)).join("")}</div>${ratesForm()}</div>`,btn("close","Quay lại","outline")+btn("start","Bắt đầu chơi"+icon("right"),"primary"))
+ rateInfo()
+}
+function settings(){
+ editing=true;draft=clone(current());spareNames=[]
+ show("settings","Cài đặt buổi chơi",`<div class="stack">${groupField()}<section id="peopleForm">${namesForm()}</section>
+ ${draft.hands.length?'<p class="hint">Đổi tên sẽ cập nhật cả các ván cũ. Muốn đổi số người, hãy tạo buổi chơi mới.</p>':""}
+ <section id="roundsForm">${roundsForm()}</section>
+ <details id="priceEdit"><summary>Mức tiền cả buổi</summary><div>${ratesForm()}</div></details></div>`,
+ btn("close","Huỷ","outline")+btn("apply","Lưu cài đặt","primary"))
+ rateInfo()
+}
+function commitSettings(){
+ const error=configError(draft)||groupError()
+ if(error){errorText(error);return}
+ draft.names=draft.names.map(x=>x.trim())
+ const apply=()=>{
+  if(editing){
+   db.sessions[db.sessions.indexOf(current())]=draft;filter=-1
+  }else{
+   const record={...draft,id:uid(),created:Date.now(),closed:false}
+   db.sessions.unshift(record);db.active=record.id;prior=null;tab="ledger";filter=-1
+  }
+  editing=false;hide();persist();render();window.scrollTo(0,0)
+ }
+ if(editing&&draft.hands.length&&Object.keys(rates).some(k=>draft.rates[k]!==current().rates[k])){
+  confirmAction("Tính lại tiền cả buổi?",`Mức mới sẽ áp dụng cho cả ${draft.hands.length} ván đã lưu. Kết quả và số chi đã nhập được giữ nguyên.`,"Tính lại",apply,false)
+ }else apply()
+}
+function startNew(fresh=false){
+ const s=current()
+ spareNames=[]
+ prior=s?.id||null
+ draft=s&&!fresh?{names:[...s.names],rates:{...s.rates},plans:clone(s.plans),hands:[]}:defaults()
+ editing=false;db.active=null;hide();render();window.scrollTo(0,0)
+}
+function openSession(id){
+ db.active=id;editing=false;prior=null;tab="ledger";filter=-1
+ if(!current())draft=defaults()
+ hide();persist();render();window.scrollTo(0,0)
+}
+function render(){
+ const s=current()
+ $("#nav").innerHTML=`<div class="brand">${logo}Sổ Bài</div><div class="row navtools">${btn("history",icon("history")+"Lịch sử")}<span class="vline"></span>${s?ib("menu","menu","Tuỳ chọn buổi chơi"):ib("help","help","Hướng dẫn")}</div>`
+ if(s)board()
+ else{editing=false;if(!draft)draft=defaults();setup()}
+}
+function gameTag(g){return `<span class="tag ${g}">${games[g]}</span>`}
+function board(){
+ const s=current(),next=nextGame(s),n=s.names.length
+ const r=next?.round??s.plans.length-1,p=s.plans[r],total=planned(s)
+ const rows=s.hands.map((h,i)=>({h,i})).filter(({h})=>filter<0||h.round===filter)
+ const stats=aggregate(s,rows.map(x=>x.h))
+ const options=s.plans.map((_,i)=>`<option value="${i}" ${i===filter?"selected":""}>Vòng ${i+1}</option>`).join("")
+ const top=`<section class="hero playhead">
+ <div class="stack grow"><div class="row date">${icon("cal")}${date(s.created)} <i class="dot"></i> ${s.hands.length}/${total} ván</div>
+ <h1>${s.closed?"Đã chốt sổ":next?"Vòng "+(r+1)+" / "+s.plans.length:"Đã đủ số ván"}</h1>
+ <div class="progress"><div style="width:${100*s.hands.length/total}%"></div></div>
+ <div class="summary">${order(p).filter(g=>p[g]).map(g=>`<span>${games[g]} &nbsp;${count(s,r,g)} / ${p[g]}</span>`).join('<i class="dot"></i>')}${s.closed?`<i class="dot"></i>Vòng ${r+1}`:""}</div></div>
+ <div class="row">${!s.closed?btn("settings",icon("gear")+"Cài đặt","outline"):btn("reopen","Mở lại","outline")}${btn("settle",icon("coins")+(s.closed?"Tổng kết":"Chốt sổ"),"primary")}</div></section>`
+ main.innerHTML=groupTabs(s)+top+`<div class="between tools" style="margin-top:16px">
+ <div class="tabs">${choice("tab:ledger",icon("grid")+"Bảng điểm",tab==="ledger")}${choice("tab:stats",icon("bars")+"Thống kê",tab==="stats")}</div>
+ ${s.plans.length>1?`<select id="filter" aria-label="Lọc theo vòng"><option value="-1">Cả buổi</option>${options}</select>`:'<span class="hint">Đơn vị · đồng</span>'}
+ </div>
+ <section class="box totals" style="--n:${n}">${stats.map(x=>`<div>${s.closed?who(s,x.i):btn("rename:"+x.i,who(s,x.i)+icon("edit"),"rename","Đổi tên "+s.names[x.i])}${money(x.total,"balance")}<div class="statbar" aria-hidden="true" style="justify-content:space-between"><i style="width:${x.win*100/(rows.length||1)}%"></i><i style="width:${x.loss*100/(rows.length||1)}%"></i></div><small>${x.win} thắng · ${x.loss} thua</small></div>`).join("")}</section>
+ ${tab==="ledger"?ledger(s,rows,stats):statistics(s,stats,rows.length)}
+ <div class="actionbar boardActions">${s.hands.length&&tab==="ledger"?'<span class="deskHint">Chạm một ván để xem'+(s.closed?".":", sửa hoặc xoá.")+'</span>':stored()}
+ ${s.closed?btn("new",icon("plus")+"Buổi chơi mới","primary"):!next?btn("extend",icon("plus")+"Thêm vòng","primary"):btn("add",paused.has(s.id)?"Tiếp tục ván đang nhập":icon("plus")+`Ghi ván ${s.hands.length+1} · ${games[next.game]}`,"primary")}</div>`
+ const selected=$(".groupList .active"),list=$(".groupList")
+ if(selected)list.scrollLeft=selected.offsetLeft-list.offsetLeft-(list.clientWidth-selected.offsetWidth)/2
+}
+function ledger(s,rows,stats){
+ const contents=rows.slice().reverse().map(({h,i})=>{
+  const sc=score(s,h)
+  const details=h.game==="t"&&h.chots.length?`<small>${h.chots.length} chốt</small>`:""
+  return `<tr data-do="detail:${i}"><td><b>Ván ${i+1}</b><small>${games[h.game]}${s.plans.length>1?" · V"+(h.round+1):""}</small>${details}</td>${sc.a.map((v,j)=>`<td>${money(v)}<small>${sc.labels[j]}</small></td>`).join("")}<td>${ib("detail:"+i,"next","Xem ván "+(i+1))}</td></tr>`
+ }).join("")
+ return `<section class="box tablebox"><table class="ledger" aria-label="Bảng điểm theo ván"><thead><tr><th>Ván</th>${s.names.map((x,i)=>`<th>${who(s,i)}</th>`).join("")}<th></th></tr></thead>
+ <tbody>${contents}</tbody>${rows.length?`<tfoot><tr><td>Tổng</td>${stats.map(x=>`<td>${money(x.total)}</td>`).join("")}<td></td></tr></tfoot>`:""}</table>
+ ${rows.length?"":`<div class="empty">${mini(nextGame(s)?.game||"t")}<h3>Chưa có ván nào</h3><p class="hint">${filter<0&&!s.closed?"Bấm Ghi ván để nhập kết quả đầu tiên.":"Chưa có kết quả trong phạm vi này."}</p></div>`}</section>`
+}
+function statistics(s,stats,n){
+ const sorted=[...stats].sort((a,b)=>b.total-a.total)
+ function block(title,labels,row,note,style=""){
+  return `<section class="box tablebox ${style}"><h3>${title}</h3><div class="scroll"><table><thead><tr><th>${style==="compact"?"Tên":"Người chơi"}</th>${labels.map(l=>`<th>${l}</th>`).join("")}</tr></thead>
+  <tbody>${sorted.map(x=>`<tr><td>${who(s,x.i)}</td>${row(x).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="hint">${note}</p></section>`
+ }
+ const title="Thắng thua · "+n+" ván",note="Thắng khi tiền sau ván dương, thua khi âm, hoà khi bằng 0."
+ const counts=x=>[x.win,x.loss,x.tie,n?Math.round(100*x.win/n)+"%":"—"]
+ return `<div class="stats stack">${block(title,["Thắng","Thua","Hoà","Tỉ lệ thắng","Tổng tiền"],x=>[...counts(x),money(x.total)],note,"large")}
+ ${block(title,["Thắng","Thua","Hoà","Tỉ lệ"],counts,note,"compact")}
+ ${block("Tá lả",["Nhất","Ù","Móm","Đền","Ăn chốt","Mất chốt","Tiền"],x=>[x.first,x.u,x.mom,x.den,x.eat,x.lost,money(x.t)],"Cột Nhất chỉ tính ván xếp hạng. Mỗi cây chốt được tính riêng.","large")}
+ ${block("Tá lả",["Nhất","Ù","Móm","Đền"],x=>[x.first,x.u,x.mom,x.den],"Cột Nhất chỉ tính ván xếp hạng.","compact")}
+ ${block("Chốt và tổng tiền Tá lả",["Ăn chốt","Mất chốt","Tiền"],x=>[x.eat,x.lost,money(x.t)],"Từng cây chốt được tính riêng.","compact")}
+ ${block("Binh",["Tổng chi","Đồng / chi","Tiền"],x=>[signed(x.chi),fmt(s.rates.chi),money(x.b)],"Tổng chi đã trừ số chi thua.")}</div>`
+}
+function lineItems(s,lines){
+ return lines.map(l=>`<div class="moneyline transfer"><span>${l.note?l.note+" · ":""}${esc(s.names[l.i])} ${icon("right")} ${esc(s.names[l.j])}</span><b>${fmt(l.v)} đ</b></div>`).join("")
+}
+function preview(s,sc){
+ return `<h3>Tiền ván này</h3>${sc.a.map((v,i)=>`<div class="moneyline">${who(s,i)}<div style="text-align:right">${money(v)}<small style="display:block">${sc.labels[i]||"—"}</small></div></div>`).join("")}
+ ${sc.lines.length?`<div class="ruleline"></div><h3>Các khoản trả</h3>${lineItems(s,sc.lines)}`:""}`
+}
+function detail(i){
+ const s=current(),h=s.hands[i]
+ const body=`<div class="stack preview"><div class="between">${gameTag(h.game)}<small>Vòng ${h.round+1}</small></div>${preview(s,score(s,h))}</div>`
+ show("detail","Ván "+(i+1),body,s.closed?btn("close","Đóng","outline"):btn("delete:"+i,icon("trash")+"Xoá ván","danger")+btn("edit:"+i,icon("edit")+"Sửa ván","primary"))
+}
+function removeHand(i){
+ confirmAction("Xoá ván "+(i+1)+"?","Bảng điểm và thống kê sẽ được tính lại từ các ván còn lại.","Xoá ván",()=>{
+  current().hands.splice(i,1);hide();persist();board();toast("Đã xoá và tính lại điểm")
+ })
+}
+function settle(){
+ const s=current(),stats=aggregate(s,s.hands).sort((a,b)=>b.total-a.total),lines=transfers(stats)
+ show("settle","Tổng kết · "+esc(groupName(s)),`<div class="stack">
+ <div class="hint">${stamp(s.created)} · ${s.hands.length} ván</div>
+ ${stats.map(x=>`<div class="moneyline">${who(s,x.i)}${money(x.total)}</div>`).join("")}
+ <div class="ruleline"></div><h3>Ai trả cho ai?</h3>${lines.length?lineItems(s,lines):"<p>Không ai cần trả thêm.</p>"}
+ <p class="note">Tổng cả bàn bằng 0 đồng. Đây là số tiền tính từ đầu buổi, gồm tất cả các vòng.</p>
+ ${!s.closed&&nextGame(s)?`<p class="hint">Còn ${planned(s)-s.hands.length} ván dự kiến. Bạn có thể chốt sớm và mở lại sau.</p>`:""}</div>`,
+ btn("close",s.closed?"Đóng":"Quay lại","outline")+(s.closed?btn("new","Buổi mới","primary"):btn("finish","Chốt buổi chơi","primary")))
+}
+function menu(){
+ const s=current()
+ const list=[["new","plus","Buổi chơi mới"],[s.closed?"reopen":"settings","gear",s.closed?"Mở lại buổi chơi":"Cài đặt buổi chơi"],["settle","coins","Tổng kết cả buổi"],["export","download","Tải bản sao tất cả buổi"],["help","help","Hướng dẫn"]]
+ show("menu","Tuỳ chọn",`<div class="stack">${list.map(([k,ic,t])=>btn(k,icon(ic)+t+icon("next"),"option")).join("")}</div>`)
+}
+function historyList(msg=""){
+ const bytes=new TextEncoder().encode(JSON.stringify({version:1,sessions:db.sessions})).length
+ const kb=(bytes/1024).toLocaleString("vi-VN",{maximumFractionDigits:1})
+ const storageInfo=`<p class="note">${db.sessions.length} buổi · ${sum(db.sessions.map(s=>s.hands.length))} ván · ${kb} KB dữ liệu</p>`
+ const history=db.sessions.map((s,i)=>`<div class="row hist">
+ ${btn("session:"+i,`<span>${esc(groupName(s))} <small>${stamp(s.created)} · ${s.closed?"Đã chốt":"Đang chơi"} · ${s.hands.length} ván</small><small>${s.names.map(esc).join(", ")}</small></span>`,"option grow")}
+ ${ib("delSession:"+i,"trash","Xoá buổi "+stamp(s.created),"danger")}</div>`).join("")
+ show("history","Lịch sử buổi chơi",`<div class="stack">${msg?`<p class="note">${msg}</p>`:""}${storageInfo}${current()?btn("new",icon("plus")+"Buổi chơi mới","soft"):""}${history||'<p class="hint">Chưa có buổi chơi nào.</p>'}
+ <p class="hint">${shared?"Điểm đã đồng bộ được lưu trên máy tính chủ. Bản sao chứa tất cả nhóm.":"Sổ lưu trong trình duyệt trên máy này. Tải bản sao trước khi chuyển máy, đổi đường dẫn tệp hoặc xoá dữ liệu trình duyệt."}</p></div>`,
+ btn("import",icon("upload")+"Nhập bản sao","outline")+btn("export",icon("download")+"Tải bản sao","soft","",db.sessions.length?"":"disabled"))
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}))
+ const a=document.createElement("a");a.href=url;a.download="so-bai-"+date(Date.now()).replaceAll("/","-")+".json"
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$("#restoreFile").onchange=async e=>{
+ const f=e.target.files[0];e.target.value=""
+ if(!f)return
+ try{
+  const incoming=validate(JSON.parse(await f.text()))
+  const unique=incoming.sessions.filter(s=>!db.sessions.some(v=>v.id===s.id&&JSON.stringify(v)===JSON.stringify(s)))
+  const used=new Set(db.sessions.filter(s=>!s.closed).map(s=>normalized(groupName(s))))
+  const fresh=unique.map(s=>{
+   let group=s.group||"Nhóm nhập"
+   for(let i=2;!s.closed&&used.has(normalized(group));i++)group=(s.group||"Nhóm nhập").slice(0,24)+" ("+i+")"
+   if(!s.closed)used.add(normalized(group))
+   return {...s,group,id:db.sessions.some(v=>v.id===s.id)?uid():s.id}
+  })
+  db.sessions.unshift(...fresh)
+  persist();if(current())board()
+  historyList(fresh.length?"Đã thêm "+fresh.length+" buổi. Các buổi hiện có được giữ nguyên.":"Các buổi trong bản sao đã có trên máy.")
+ }catch{errorText("Không đọc được tệp. Hãy chọn đúng bản sao JSON của Sổ Bài.")}
+}
+function help(){
+ show("help","Hướng dẫn",`<div class="stack helptext">
+ <h3>Chơi nhiều nhóm</h3><p>Đặt tên nhóm trước khi bắt đầu. Bấm Thêm nhóm để mở bàn khác. Chạm tên nhóm để đổi bàn, hoặc biểu tượng biểu đồ cạnh các nhóm để xem tổng điểm từng bàn. Nút Để sau giữ ván chưa xong trong tab hiện tại.</p>
+ <p>${shared?"Các máy mở cùng mã QR sẽ thấy chung điểm đã lưu. Mỗi nhóm nên có một người ghi điểm. Giữ máy chủ hoạt động đến khi các máy đều báo đã đồng bộ.":"Muốn xem chung trên nhiều máy, chạy Mo-ban-chung.cmd trên máy tính rồi mở địa chỉ hiện trong cửa sổ. Sổ dùng chung và sổ riêng biệt lập. Dùng bản sao để chuyển dữ liệu."}</p>
+ <h3>Chuẩn bị</h3><p>Chọn 2–4 người và chạm vào tên để đổi. Mỗi vòng có hai trò. Đặt 0 ván để bỏ một trò. Kiểm tra mức tiền rồi bấm Bắt đầu chơi.</p>
+ <h3>Tá lả</h3><p>Chạm tên, sau đó chọn hạng. Sổ tự chuyển sang người tiếp theo và điền hạng cuối. Bạn có thể chạm lại để đổi hạng hoặc chọn Móm cho nhiều người.</p>
+ <p>Ù thay cho xếp hạng. Mỗi người còn lại trả người ù. Với Đền làng, người được chọn trả từng người còn lại.</p>
+ <p>Thêm từng cây chốt đúng thứ tự. Người mất trả trực tiếp cho người ăn, kể cả trong ván ù hay đền nếu bạn nhập chốt.</p>
+ <h3>Binh</h3><p>Nhập chi ròng, dương là ăn, âm là mất. Sổ có thể tự cân cho người cuối. Khi so cặp, số dương tính cho người ghi trước, số âm cho người ghi sau. Tính gộp mọi chi thưởng hoặc phạt khi nhập.</p>
+ <h3>Sổ điểm</h3><p>Chạm vào dòng bất kỳ để xem, sửa hoặc xoá ván. Thống kê tính theo tiền ròng. Chốt sổ gộp mọi vòng, kể cả khi đang lọc một vòng. Vào Lịch sử để mở lại hoặc tải bản sao.</p></div>`,btn("close","Đã hiểu","primary full"))
+}
+function openEntry(index=-1){
+ const s=current(),n=s.names.length,old=s.hands[index],{game,round}=old||nextGame(s)
+ const t={game:"t",round,mode:"rank",ranks:Array(n).fill(""),person:-1,chots:[]}
+ const b={game:"b",round,mode:"net",values:Array(n).fill(0)}
+ entry={index,round,game,selected:0,person:{u:-1,den:-1},t,b,net:b.values,pair:Array(pairs(n).length).fill(0),auto:true,dirty:false}
+ if(old){
+  const h=clone(old)
+  if(game==="b"){
+   entry.b=h;entry[h.mode]=h.values
+  }else{
+   Object.assign(entry.t,h)
+   if(h.mode!=="rank")entry.person[h.mode]=h.person
+  }
+ }
+ if(index<0&&paused.has(s.id)){
+  const saved=paused.get(s.id)
+  paused.delete(s.id)
+  if(saved.stamp===JSON.stringify(s))entry=saved.entry
+  else{hide();board();confirmAction("Nhóm đã thay đổi","Ván tạm dừng dùng dữ liệu cũ. Hãy kiểm tra bảng điểm trước khi nhập lại.","Xem bảng điểm",()=>{},false);return}
+ }
+ const title=(index<0?"Ghi ván "+(s.hands.length+1):"Sửa ván "+(index+1))+" · "+esc(groupName(s))
+ show("entry",title,`<div class="entry"><div class="stack" id="controls"></div><aside class="stack preview" id="preview" aria-live="polite"></aside></div>`,`<div id="previewMobile" aria-live="polite"></div>${btn("close","Huỷ","outline")}${index<0?btn("pause","Để sau","pause"):""}${btn("saveHand",icon("check")+(index<0?"Lưu ván":"Lưu thay đổi"),"primary")}`,"wide")
+ drawEntry()
+}
+function currentHand(){
+ const h=entry[entry.game]
+ if(h.game==="b"){
+  h.values=entry[h.mode]
+  if(h.mode==="net"&&entry.auto){
+   const i=h.values.length-1
+   h.values[i]=-sum(h.values.slice(0,i))
+  }
+ }else if(h.mode!=="rank")h.person=entry.person[h.mode]
+ return h
+}
+function drawEntry(){
+ const s=current(),h=currentHand(),p=s.plans[h.round],sc=score(s,h)
+ const allowed=order(p).filter(g=>g===h.game||p[g]>count(s,h.round,g))
+ const gameChoice=allowed.length>1?`<div class="segment">${allowed.map(g=>choice("game:"+g,games[g],g===h.game)).join("")}</div>`:gameTag(h.game)
+ $("#controls").innerHTML=`<div class="between">${gameChoice}<span class="hint">Vòng ${h.round+1}</span></div>${h.game==="t"?taLaControls(s,h,sc):binhControls(s,h)}`
+ updatePreview()
+}
+function updatePreview(){
+ const s=current(),h=currentHand(),sc=score(s,h)
+ $("#preview").innerHTML=preview(s,sc)
+ $("#previewMobile").innerHTML=sc.a.map((v,i)=>`<span class="row" aria-label="${esc(s.names[i])} ${signed(v)}">${badge(i)}${money(v)}</span>`).join("")
+ if(h.game==="b"){
+  if(entry.auto&&h.mode==="net"){
+   const last=$(`[data-num="v${s.names.length-1}"]`)
+   last.value=Number.isFinite(h.values.at(-1))?h.values.at(-1):""
+  }
+  $$(".chiResult").forEach((el,i)=>el.innerHTML=money(sc.a[i]))
+  $$(".pairResult").forEach((el,i)=>{
+   const v=h.values[i],[a,b]=pairs(s.names.length)[i]
+   el.textContent=v?`${s.names[v>0?a:b]} ăn ${Math.abs(v)} chi`:"Hoà"
+  })
+  $("#chiBalance").textContent=sc.error||`Tổng ${sum(sc.chi)} chi · ${fmt(s.rates.chi)} đồng / chi`
+  $("#chiBalance").className=sc.error?"alert":"note"
+ }
+ errorText("")
+}
+function taLaControls(s,h,sc){
+ const special=h.mode!=="rank",sel=special?h.person:entry.selected
+ const modes=[["rank","Xếp hạng"],["u","Ù"],["den","Đền làng"]]
+ const rankButtons=[...ranks.slice(0,s.names.length),"mom"].map(k=>{
+  const on=h.ranks[sel]===k
+  return choice("rank:"+k,rankName[k],on,on?"choice":"outline")
+ }).join("")
+ const title=special?h.mode==="u"?"Ai ù?":"Ai đền làng?":"Chạm tên, rồi chọn hạng"
+ const tiles=s.names.map((name,i)=>choice("player:"+i,`${who(s,i)}<span class="between"><span class="muted">${sc.labels[i]||(special?"Chọn":"Chọn hạng")}</span>${money(sc.a[i])}</span>`,i===sel,"tile"+(i===sel?" chosen":""))).join("")
+ const expl=special?(h.mode==="u"?`Mỗi người còn lại trả người ù ${fmt(s.rates.u)} đồng.`:`Người đền trả mỗi người còn lại ${fmt(s.rates.den)} đồng.`):""
+ return `<div class="gameopts segment">${modes.map(([k,t])=>choice("mode:"+k,t,h.mode===k)).join("")}</div>
+ <h3>${title}</h3><div class="tiles">${tiles}</div>
+ ${special?`<p class="hint">${expl}</p>`:`<div class="ranklist" aria-label="Hạng của ${esc(s.names[sel])}">${rankButtons}</div>`}
+ <div class="stack chots"><div class="between"><h3>Cây chốt</h3><small>${fmt(s.rates.chot)} đ · +${fmt(s.rates.tang)} đ / cây sau</small></div>
+ ${h.chots.map(([a,b],i)=>`<div class="stack"><div class="between tinyrow"><b>Chốt ${i+1}</b><span>${fmt(s.rates.chot+i*s.rates.tang)} đ</span></div>
+ <div class="chotline">${[0,1].map(k=>`<label class="field">${k?"Người ăn":"Người mất"}<select data-chot="${i}:${k}" aria-label="${k?"Người ăn":"Người mất"} chốt ${i+1}"><option value="-1">Chọn tên</option>${s.names.map((name,j)=>`<option value="${j}" ${j===(k?b:a)?"selected":""} ${j===(k?a:b)?"disabled":""}>${esc(name)}</option>`).join("")}</select></label>`).join("")}${ib("rmChot:"+i,"trash","Xoá chốt "+(i+1),"danger")}</div></div>`).join("")}
+ ${btn("chot",icon("plus")+"Thêm cây chốt","link")}</div>`
+}
+function assignRank(k){
+ const a=entry.t.ranks,i=entry.selected,other=a.indexOf(k)
+ if(k!=="mom"&&other>=0&&other!==i)a[other]=a[i]
+ if(k==="mom"&&a[i]&&a[i]!=="mom"&&a.every(Boolean)){
+  const prev=ranks.indexOf(a[i])
+  a.forEach((v,j)=>{const pos=ranks.indexOf(v);if(pos>prev)a[j]=ranks[pos-1]})
+ }
+ a[i]=k
+ const blank=a.map((v,j)=>v?-1:j).filter(j=>j>=0)
+ if(blank.length===1)a[blank[0]]=ranks.slice(0,a.length).find(r=>!a.includes(r))
+ if(blank.length)entry.selected=blank[0]
+ entry.dirty=true;drawEntry()
+}
+function binhControls(s,h){
+ const byPair=h.mode==="pair",ps=pairs(s.names.length)
+ const list=h.values.map((v,i)=>{
+  const [a,b]=ps[i]||[]
+  const locked=!byPair&&entry.auto&&i===s.names.length-1
+  const label=byPair?s.names[a]+" / "+s.names[b]:s.names[i]
+  return `<div class="chiline"><div class="stack" style="gap:4px">${byPair?`<span class="pairname">${esc(label)}</span><small class="pairResult"></small>`:`${who(s,i)}<div class="chiResult"></div>`}</div>${stepper("v"+i,v,-9999,9999,"chi "+label,locked)}</div>`
+ }).join("")
+ return `<div class="segment gameopts">${choice("binh:net","Theo người",!byPair)}${choice("binh:pair","Theo cặp",byPair)}</div>
+ <p class="hint">${byPair?"Số dương cho người bên trái, số âm cho người bên phải. Nhập chi chênh lệch sau khi so.":"Bấm + khi ăn chi, − khi mất chi. Có thể nhập thẳng số chi đã tính cả thưởng, phạt."}</p>
+ ${list}${byPair?"":`<label class="check"><input type="checkbox" id="autoChi" ${entry.auto?"checked":""}> Tự cân chi người cuối</label>`}<p id="chiBalance" aria-live="polite"></p>`
+}
+function saveHand(){
+ const s=current(),h=currentHand(),sc=score(s,h)
+ if(sc.error){errorText(sc.error);return}
+ const save=()=>{
+  const i=entry.index
+  if(i<0)s.hands.push(clone(h))
+  else s.hands[i]=clone(h)
+  if(filter!==h.round)filter=-1
+  hide();tab="ledger";persist();board();window.scrollTo(0,0)
+  toast(i<0?"Đã ghi ván "+s.hands.length:"Đã cập nhật ván "+(i+1))
+ }
+ if(h.game==="b"&&h.values.every(v=>v===0))confirmAction("Ghi ván hoà?","Tất cả đều có 0 chi.","Lưu ván",save,false)
+ else save()
+}
+function changeNumber(el,value){
+ const key=el.dataset.num
+ if(key[0]==="p"){
+  const i=Number(key.slice(1,-1)),g=key.at(-1)
+  draft.plans[i][g]=value;updateSummary()
+ }else{
+  const h=entry.b
+  entry[h.mode][Number(key.slice(1))]=value;entry.dirty=true;updatePreview()
+ }
+ el.parentElement.firstElementChild.disabled=value<=Number(el.min)
+ el.parentElement.lastElementChild.disabled=value>=Number(el.max)
+}
+function newRound(){
+ draft.plans.push({...draft.plans.at(-1)})
+ changePlan()
+ $(".plans").lastElementChild.scrollIntoView({block:"nearest"})
+}
+function rename(i){
+ const s=current()
+ show("rename","Đổi tên người chơi",`<div class="stack"><label class="field">Tên hiển thị<div class="namebox">${badge(i)}<input id="newName" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="24" value="${esc(s.names[i])}" aria-label="Tên hiển thị"></div></label><p class="hint">Tên được cập nhật cho cả buổi chơi. Điểm từng ván được giữ nguyên.</p></div>`,btn("close","Huỷ","outline")+btn("saveName:"+i,"Lưu tên","primary"))
+ $("#newName").focus();$("#newName").select()
+}
+function saveName(i){
+ const s=current(),names=[...s.names]
+ names[i]=$("#newName").value.trim()
+ const error=configError({...s,names})
+ if(error){errorText(error);return}
+ s.names=names;hide();persist();board();toast("Đã đổi tên thành "+names[i])
+}
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.isComposing)return
+ if(e.target.matches("[data-name]")){
+  e.preventDefault()
+  const next=$(`[data-name="${Number(e.target.dataset.name)+1}"]`)
+  if(next)next.focus()
+  else e.target.blur()
+ }else if(e.target.id==="newName"){
+  e.preventDefault();modal.querySelector(".primary").click()
+ }
+})
+document.addEventListener("focusin",e=>{
+ const el=e.target
+ if(el.matches("[data-name],[data-num],[data-rate],#groupName"))el.select()
+})
+document.addEventListener("input",e=>{
+ const el=e.target,d=el.dataset
+ if(el.id==="groupName"){draft.group=el.value;errorText("");errorText("","#setupError")}
+ if(d.name!==undefined)draft.names[+d.name]=el.value
+ if(d.rate!==undefined){draft.rates[d.rate]=el.valueAsNumber;rateInfo()}
+ if(d.num!==undefined)changeNumber(el,el.valueAsNumber)
+ if(d.name!==undefined||d.num!==undefined||d.rate!==undefined){
+  errorText("");errorText("","#setupError")
+ }
+})
+document.addEventListener("change",e=>{
+ const el=e.target
+ if(el.dataset.chot!==undefined){
+  const [i,k]=el.dataset.chot.split(":").map(Number)
+  entry.t.chots[i][k]=Number(el.value);entry.dirty=true;drawEntry()
+ }
+ if(el.id==="autoChi"){entry.auto=el.checked;entry.dirty=true;drawEntry()}
+ if(el.id==="filter"){filter=Number(el.value);board()}
+})
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-do]")
+ if(!el||el.disabled)return
+ const [act,a,b]=el.dataset.do.split(":"),i=Number(a),s=current()
+ if(ask.open)return
+ switch(act){
+  case "close":closeModal();break
+  case "help":help();break
+  case "menu":menu();break
+  case "new":startNew();break
+  case "addGroup":startNew(true);break
+  case "overview":overview();break
+  case "invite":invite();break
+  case "pull":resolveConflict(false);break
+  case "fork":resolveConflict(true);break
+  case "pause":paused.set(s.id,{stamp:JSON.stringify(s),entry});hide();board();toast("Ván đang nhập được giữ trong tab này");break
+  case "rename":rename(i);break
+  case "saveName":saveName(i);break
+  case "backSession":openSession(prior);break
+  case "history":historyList();break
+  case "session":openSession(db.sessions[i].id);break
+  case "export":backup();break
+  case "import":$("#restoreFile").click();break
+  case "delSession":{
+   const target=db.sessions[i]
+   confirmAction("Xoá buổi chơi?",`Xoá cả ${target.hands.length} ván của buổi ${stamp(target.created)}. Không thể hoàn tác.`,"Xoá buổi",()=>{
+    db.sessions.splice(i,1)
+    if(prior===target.id)prior=null
+    if(db.active===target.id){db.active=null;draft=defaults()}
+    persist();render();historyList()
+   })
+   break
+  }
+  case "seats":{
+   const before=draft.names
+   before.forEach((v,j)=>spareNames[j]=v)
+   draft.names=Array.from({length:i},(_,j)=>spareNames[j]??"")
+   $("#peopleForm").innerHTML=namesForm();updateSummary();break
+  }
+  case "step":{
+   const input=el.parentElement.querySelector("input")
+   const v=Math.max(Number(input.min),Math.min(Number(input.max),(input.valueAsNumber||0)+Number(b)))
+   input.value=v;changeNumber(input,v);errorText("","#setupError");errorText("");break
+  }
+  case "addPlan":newRound();break
+  case "removePlan":draft.plans.splice(i,1);draft.hands.forEach(h=>{if(h.round>i)h.round--});changePlan();break
+  case "swap":draft.plans[i].first=order(draft.plans[i])[1];changePlan();break
+  case "rates":openRates();break
+  case "start":case "apply":commitSettings();break
+  case "settings":settings();break
+  case "extend":settings();newRound();break
+  case "tab":tab=a;board();break
+  case "settle":settle();break
+  case "finish":case "reopen":
+   s.closed=act==="finish"
+   if(!s.closed&&db.sessions.some(v=>v!==s&&!v.closed&&normalized(groupName(v))===normalized(groupName(s))))s.group=nextGroup()
+   hide();persist();board();break
+  case "detail":detail(i);break
+  case "delete":removeHand(i);break
+  case "edit":openEntry(i);break
+  case "add":openEntry();break
+  case "game":entry.game=a;entry.dirty=true;drawEntry();break
+  case "mode":entry.t.mode=a;entry.dirty=true;drawEntry();break
+  case "player":
+   if(entry.t.mode==="rank")entry.selected=i
+   else{entry.person[entry.t.mode]=i;entry.dirty=true}
+   drawEntry();break
+  case "rank":assignRank(a);break
+  case "chot":
+   entry.t.chots.push([-1,-1]);entry.dirty=true;drawEntry()
+   $(".dbody").scrollTop=$(".dbody").scrollHeight;break
+  case "rmChot":entry.t.chots.splice(i,1);entry.dirty=true;drawEntry();break
+  case "binh":entry.b.mode=a;entry.dirty=true;drawEntry();break
+  case "saveHand":saveHand();break
+ }
+})
+const hostView=shared&&location.hostname==="127.0.0.1"&&!location.hash.includes("k=")
+const pendingKey="soBai.queue.v1"
+let access="",base=null,revision="",conflict=false,busy=false,waiting=false,cacheOK=true,loaded=false
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function statusText(text,pending=false){
+ $("#network").textContent=text
+ $("#network").classList.toggle("pending",pending)
+}
+function changes(before,after){
+ const a=new Map(before.map(s=>[s.id,s])),b=new Map(after.map(s=>[s.id,s]))
+ return [...new Set([...a.keys(),...b.keys()])].filter(id=>!equal(a.get(id),b.get(id))).map(id=>({id,before:a.get(id)||null,after:b.get(id)||null}))
+}
+function cacheQueue(){
+ try{
+  sessionStorage.setItem("soBai.chosen",db.active||"")
+  if(base&&!equal(db.sessions,base))sessionStorage.setItem(pendingKey,JSON.stringify({base,db}))
+  else sessionStorage.removeItem(pendingKey)
+  cacheOK=true
+ }catch{cacheOK=false}
+}
+function queueSave(){
+ cacheQueue()
+ if(!equal(base,db.sessions))statusText("Đang lưu lên máy chủ…",true)
+ if(busy)waiting=true
+ else sync()
+}
+async function request(url,options={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500)
+ try{
+  const r=await fetch(url,{cache:"no-store",...options,headers:{"Authorization":"Bearer "+access,...options.headers},signal:controller.signal})
+  if(!r.ok)throw Object.assign(Error(),{status:r.status})
+  return r.status===204?null:await r.json()
+ }finally{clearTimeout(timer)}
+}
+function refresh(data,force=false){
+ validate(data)
+ const old=current(),changed=!equal(db.sessions,data.sessions)
+ db.sessions=data.sessions
+ base=clone(db.sessions);revision=data.revision
+ if(!loaded){
+  try{db.active=sessionStorage.getItem("soBai.chosen")||null}catch{}
+  if(!current())db.active=db.sessions.find(s=>!s.closed)?.id||null
+  loaded=true;force=true
+ }
+ if(db.active&&!current()){db.active=null;draft=defaults();prior=null;force=true}
+ cacheQueue()
+ if(force||changed){
+  if(current()){
+   if(!equal(old,current()))filter=-1
+   render()
+  }else if(force)render()
+  else if(!prior&&db.sessions.some(s=>!s.closed)){
+   if(!$("#existing")){
+    const existing=document.createElement("div")
+    existing.id="existing";existing.className="between note";existing.style.marginBottom="12px";main.prepend(existing)
+   }
+   $("#existing").innerHTML="Có nhóm đang chơi"+btn("history","Mở nhóm","outline")
+  }
+  if(dialogType==="overview")overview()
+ }
+}
+async function sync(){
+ if(busy||conflict)return
+ busy=true;waiting=false
+ let delta=[]
+ try{
+  if(hostView&&!access)access=(await request("/api/host")).token
+  if(!access)throw Object.assign(Error(),{status:401})
+  const snapshot=clone(db.sessions)
+  delta=base?changes(base,snapshot):[]
+  const data=delta.length?await request("/api/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(delta)}):await request("/api/state",{headers:{"X-Revision":revision}})
+  const canRefresh=(!modal.open||dialogType==="overview")&&!ask.open&&equal(snapshot,db.sessions)
+  if(data&&canRefresh)refresh(data)
+  else if(delta.length){base=snapshot;revision="";cacheQueue()}
+  if(equal(base,db.sessions))statusText("Đã đồng bộ")
+  else waiting=true
+  if(!loaded&&!data)revision=""
+  $("#warning").hidden=true
+ }catch(e){
+  if(e.status===409){
+   conflict=true;statusText("Có thay đổi cùng lúc",true)
+   $("#warning").hidden=false
+   $("#warning").innerHTML=`<p>Nhóm đã đổi trên máy khác hoặc trùng tên. Bản trên máy chủ vẫn được giữ. Chọn cách xử lý phần chưa đồng bộ.</p>${btn("fork","Giữ thành nhóm riêng","outline")}${btn("pull","Lấy bản máy chủ","outline")}${btn("export","Tải bản sao","outline")}`
+  }else if(e.status===401){
+   statusText("Cần kết nối lại",true)
+   warn("Hãy quét mã QR hiện tại trên máy chủ. Nếu có thay đổi đang chờ, tải bản sao trong Lịch sử trước khi rời trang.")
+  }else{
+   const unsaved=base&&changes(base,db.sessions)
+   const labels=unsaved?.map(c=>c.after?groupName(c.after)+" · "+c.after.hands.length+" ván":"Xoá nhóm").join(", ")
+   statusText(e.status?"Chưa lưu được":"Mất kết nối · đang thử lại",true)
+   warn(labels?`Đang chờ đồng bộ — ${labels}. Giữ tab mở. ${cacheOK?"":"Không thể lưu tạm. "}${e.status===507?"Kiểm tra ổ đĩa máy chủ.":""}`:"Chưa kết nối được. Kiểm tra Wi-Fi và cửa sổ máy chủ.")
+   if(!loaded&&base){loaded=true;render()}
+  }
+ }finally{
+  busy=false
+  if(waiting&&!conflict)setTimeout(sync,40)
+ }
+}
+function resolveConflict(fork){
+ const resolve=async()=>{
+  try{
+   const data=await request("/api/state"),local=changes(base,db.sessions)
+   const copies=[]
+   if(fork)for(const c of local)if(c.after){
+    const id=uid(),group=groupName(c.after).slice(0,19)+" · sao "+id.slice(-4)
+    copies.push({...c.after,id,group})
+   }
+   hide();conflict=false
+   if(copies.length)db.active=copies[0].id
+   else if(!data.sessions.some(s=>s.id===db.active))db.active=data.sessions[0]?.id||null
+   refresh(data,true)
+   if(copies.length){db.sessions.unshift(...copies);db.active=copies[0].id;render()}
+   $("#warning").hidden=true;queueSave()
+  }catch{statusText("Chưa kết nối được. Thử lại sau.",true)}
+ }
+ if(fork)resolve()
+ else confirmAction("Lấy bản máy chủ?","Bỏ các thay đổi chưa đồng bộ trên máy này. Bạn có thể tải bản sao trước khi tiếp tục.","Lấy bản máy chủ",resolve)
+}
+async function invite(){
+ try{
+  const {links}=await request("/api/invite")
+  const list=links.map(l=>`<div class="qrGroup"><b>${esc(l.ip)}</b><div class="qrCode">${l.svg}</div><input aria-label="Đường dẫn mời" class="inviteLink" readonly value="${esc(l.href)}"></div>`).join("")
+  show("invite","Kết nối điện thoại và iPad",`<div class="stack"><p>Dùng chung Wi-Fi với máy tính. Quét mã rồi chọn nhóm hoặc bấm Thêm nhóm.</p>${list||'<p class="alert">Chưa có địa chỉ mạng nội bộ. Kết nối Wi-Fi và chạy lại máy chủ.</p>'}<p class="hint">Chỉ chia sẻ trong nhóm tin cậy. Ai có đường dẫn đều có thể xem và sửa tất cả nhóm. Dùng mạng riêng vì kết nối HTTP không mã hoá. Mỗi lần mở lại máy chủ sẽ có mã QR mới.</p></div>`,btn("close","Đóng","primary full"))
+  $$(".inviteLink").forEach(input=>input.onclick=()=>input.select())
+ }catch{warn("Chưa lấy được mã QR. Kiểm tra máy chủ.")}
+}
+async function connect(){
+ $("#livebar").hidden=false
+ $("#invite").hidden=!hostView
+ main.innerHTML='<p class="note">Đang mở sổ dùng chung…</p>'
+ access=new URLSearchParams(location.hash.slice(1)).get("k")||""
+ try{
+  const q=JSON.parse(sessionStorage.getItem(pendingKey))
+  if(q){validate(q.db);validate({version:1,sessions:q.base});base=q.base;db=q.db}
+ }catch{}
+ await sync()
+ setInterval(sync,1800)
+ window.addEventListener("online",sync)
+ window.addEventListener("beforeunload",e=>{if(base&&!equal(base,db.sessions)){e.preventDefault();e.returnValue=""}})
+}
+if(shared)connect()
+else render()
+</script>
+</body>
+</html>
