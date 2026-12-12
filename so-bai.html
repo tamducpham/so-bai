@@ -497,6 +497,169 @@ tfoot td{background:#f2f7f3;font-weight:750}
  #previewMobile{display:none}
  .actionbar{position:static}
 }
+.stage,.boardInfo,.results{display:contents}
+@media(max-width:1024px),(pointer:coarse){
+ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+ body{position:fixed;inset:0;display:flex;flex-direction:column;top:var(--keyboard-top,0px);height:100vh;height:var(--keyboard-height,100dvh);bottom:auto}
+ .navbar,.livebar,#warning{flex:none}
+ .navbar nav{min-height:56px}
+ #warning{max-height:25%;overflow-y:auto;margin:4px auto}
+ #main,.livebar:not([hidden])~#main{display:flex;flex:1;flex-direction:column;margin-block:0;padding:0;min-height:0;min-width:0}
+ .stage{display:block;flex:1 1 auto;min-height:0;min-width:0;padding:12px 0;overflow-x:hidden;overflow-y:auto;scroll-padding-block:12px}
+ .stage,.boardInfo,.results,.dbody,.groupList,.scroll{overscroll-behavior:none;overflow-anchor:none;scrollbar-width:thin}
+ .stage,.results,.dbody{touch-action:manipulation}
+ .stage:has(.playhead){display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+ .boardInfo{display:block;flex:0 1 auto;min-height:0;min-width:0;overflow:hidden auto}
+ .results{display:block;flex:1 0 0;min-height:min(36%,146px);min-width:0;overflow:hidden auto;padding-bottom:10px}
+ .ledger tr[data-do]{scroll-margin:40px 0 0}
+ .ledger th{top:1px;box-shadow:0 -1px var(--line)}
+ .stats .scroll{touch-action:pan-x pan-y pinch-zoom}
+ .actionbar,main:has(.cols) .actionbar{position:relative;bottom:auto;flex:none;margin:0;z-index:4;padding:10px 0 calc(10px + var(--safe));border-top:1px solid var(--line);background:var(--bg);box-shadow:none}
+ .actionbar .primary{min-height:50px}
+ dialog[open],button:active:not(:disabled){animation:none;transform:none}
+ dialog{position:fixed;top:var(--keyboard-top,0px);bottom:var(--keyboard-bottom,0px);max-height:calc(var(--keyboard-height,100dvh) - env(safe-area-inset-top,0px) - 12px)}
+ dialog.wide:has(.entry){height:min(850px,calc(var(--keyboard-height,100dvh) - env(safe-area-inset-top,0px) - 18px))}
+ dialog:has(.entry) .dbody{flex:1}
+ .dbody{overflow-x:hidden;scroll-padding-block:6px}
+ .dhead,.dfoot{flex:none}
+ .dhead{padding-block:10px}
+ .dfoot{padding-block:10px calc(10px + var(--safe))}
+ .entryfoot{padding-top:5px}
+ #toast{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px));max-width:90%}
+ .boardInfo>.tools{margin-block:8px!important}
+ .boardInfo>.totals{margin:0 0 10px}
+ .groupTabs{margin-bottom:10px}
+ .groupList{touch-action:pan-x pinch-zoom}
+ .groupList button{min-height:52px}
+ .groupList button>span,.totals .player span:last-child{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .ledger th .player span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .totals .rename{min-width:0}
+ .ledger th .player{overflow:hidden}
+ input,select,.tools select{font-size:max(16px,1rem)}
+ .stage>.hero:not(.playhead) .art{pointer-events:none}
+ .entry .tile{align-content:center}
+}
+@media(min-width:741px) and (min-height:531px) and (max-width:1024px),(min-width:741px) and (min-height:531px) and (pointer:coarse){
+ .boardInfo>.playhead{padding:13px 20px}
+ .playhead .stack{grid-template-columns:auto 1fr;gap:6px 12px}
+ .playhead .date{grid-column:2;grid-row:1}
+ .playhead h1{grid-column:1;grid-row:1;font-size:1.66rem}
+ .playhead .summary,.playhead .progress{grid-column:1/-1}
+ .boardInfo>.totals{padding:12px 0}
+ .boardInfo>.tools button{min-height:44px}
+ .boardInfo>.totals .balance{margin-top:2px;font-size:1.5rem}
+ .boardInfo>.totals .statbar{margin-top:6px}
+ .boardInfo>.totals .rename{margin-block:-6px}
+ .entry .preview{position:static}
+ dialog:has(.entry) .entry{height:100%;align-items:stretch}
+ dialog:has(.entry) .dbody{overflow:hidden}
+ .entry #controls,.entry .preview{overflow-y:auto;align-content:start;overscroll-behavior:none;overflow-anchor:none;min-height:0}
+ .entry #controls{padding:3px}
+}
+@media(max-width:740px){
+ .stage{padding-block:10px}
+ .boardInfo .rename{flex:1}
+ .boardInfo .totals .balance{max-width:68%}
+ .stage>.hero:not(.playhead){padding:13px 17px}
+ .stage>.hero:not(.playhead) h1{margin:5px 0}
+ .stage>.cols{margin-top:10px;gap:10px}
+ .stage .panel{padding-block:10px 12px}
+ .stage #peopleForm{margin-top:6px!important}
+ .stage .panelhead{margin-bottom:7px}
+ .stage .namesHint{margin-top:6px}
+ .stage .plan{gap:6px}
+ .boardInfo>.tools{margin-block:4px!important}
+ .boardInfo>.totals{margin:0 0 9px}
+ .actionbar,main:has(.cols) .actionbar{padding-block:8px calc(8px + var(--safe))}
+ dialog.wide:has(.entry){height:calc(var(--keyboard-height,100dvh) - env(safe-area-inset-top,0px) - 8px)}
+ .entry .tiles{grid-auto-rows:1fr}
+ .entry .tile{min-height:78px}
+ .entry .chots{gap:9px}
+ .dhead,.dfoot{padding-inline:14px}
+}
+@media(max-width:740px) and (max-height:780px){
+ .stage .hero:not(.playhead) .date,.stage .namesHint{display:none}
+ .stage>.hero:not(.playhead){padding:10px 15px}
+ .stage>.hero:not(.playhead) h1{margin:0 0 4px;font-size:1.62rem}
+ .stage .panel{padding:8px 12px 10px}
+ .stage .plan{padding:6px 10px;gap:4px}
+ .stage .planend{padding-top:4px}
+ .stage .namebox{min-height:46px;padding-block:2px}
+ .stage .people{gap:6px}
+ .boardInfo>.playhead{padding:10px 13px}
+ .boardInfo>.playhead>.row{margin-top:7px}
+ .boardInfo>.totals>div{padding-block:7px}
+ .stage .groupList button{padding-block:4px}
+ .stage .playhead .progress{display:none}
+ .dbody{padding-block:10px}
+ .entry #controls{gap:8px}
+ .entry .tile{min-height:70px;padding-block:8px}
+ .entry .chots{padding-top:7px}
+}
+@media(max-width:414px){
+ .boardInfo .rename .ico{display:none}
+ .boardInfo .totals .player{font-size:.88rem;gap:4px}
+ .boardInfo .totals .balance{font-size:1rem}
+}
+@media(max-width:360px){
+ .boardInfo .totals .badge{display:none}
+}
+@media(max-width:740px) and (max-height:740px),(max-height:640px) and (pointer:coarse),(max-width:1024px) and (max-height:640px){
+ .boardInfo .groupTabs{margin-bottom:6px}
+ .boardInfo .groupList button{min-height:44px;padding:2px 6px}
+ .boardInfo .groupList small{margin:0}
+ .boardInfo>.playhead{padding:8px 12px}
+ .boardInfo .playhead .progress,.boardInfo .playhead .date,.boardInfo .totals small,.boardInfo .statbar{display:none}
+ .boardInfo .playhead .stack{display:flex;justify-content:space-between;gap:4px;align-items:center;flex-wrap:wrap}
+ .boardInfo .playhead h1{font-size:1.07rem}
+ .boardInfo .playhead .summary{font-size:.8rem;gap:5px}
+ .boardInfo>.totals{margin-bottom:6px}
+ .boardInfo>.totals>div{padding-block:5px}
+ .boardInfo .totals .rename{flex:1}
+ .boardInfo .totals .balance{font-size:1rem}
+ .boardInfo>.tools{margin-block:2px!important}
+ .boardInfo .tabs button{min-height:44px}
+}
+@media(min-width:564px) and (max-height:600px) and (max-width:1024px),(min-width:564px) and (max-height:600px) and (pointer:coarse){
+ .stage:has(.playhead){display:grid;grid-template-columns:minmax(234px,40%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;padding-block:6px}
+ .stage .results{padding:0}
+ .boardInfo .groupTabs,.boardInfo .groupList{gap:5px}
+ .boardInfo .groupTabs .outline{width:44px;padding:0}
+ .boardInfo .groupTabs .outline span,.boardInfo .totals .rename .ico,.boardInfo .tools .ico,.boardInfo .tools .hint,.boardInfo .totals .badge,.results .ledger .badge{display:none}
+ .boardInfo .groupList button{justify-content:center;text-align:center;font-size:.86rem;flex:1 0 77px;max-width:none;min-width:0}
+ .boardInfo>.playhead{display:block;border-radius:15px;padding:6px 9px}
+ .boardInfo .playhead>.row{margin-top:4px;gap:6px}
+ .boardInfo .playhead .row>button{min-height:44px;flex:1;padding:0 5px;gap:5px;font-size:.87rem}
+ .boardInfo .playhead h1{font-size:.97rem}
+ .boardInfo .playhead .summary{font-size:.76rem}
+ .boardInfo .tabs{gap:4px}
+ .boardInfo .tabs button{padding:0 4px;font-size:.88rem}
+ .boardInfo .tools select{padding:4px}
+ .boardInfo>.totals{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;border-radius:13px}
+ .boardInfo>.totals>div{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:5px 9px}
+ .boardInfo .totals>div:nth-child(3){border-left:none}
+ .boardInfo .totals>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .boardInfo .totals .rename{margin-block:-7px}
+ .boardInfo>.tools{margin-block:0!important}
+ .boardInfo .groupTabs{margin-bottom:4px}
+ .boardInfo .totals .player,.boardInfo .totals .balance{font-size:.89rem}
+ .results .ledger th:first-child{width:63px}
+ .results .ledger th:last-child{width:17px}
+ .results .ledger .icon{padding-right:1px}
+ .results .ledger td,.results .ledger th{font-size:.83rem;padding:9px 3px}
+ .results .ledger td:first-child,.results .ledger th:first-child{padding-left:7px}
+ .results .ledger td strong{font-size:.91rem}
+ .results .ledger small{font-size:.77rem}
+}
+@media(max-height:530px){
+ .navbar nav{min-height:46px}
+ .logo{width:32px;height:34px}
+ .stage{padding-top:4px}
+ .actionbar,main:has(.cols) .actionbar{padding-block:5px max(5px,var(--safe))}
+ .actionbar .primary{min-height:44px}
+ .dhead,.dfoot{padding-block:4px}
+ .dfoot .primary{min-height:44px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -801,9 +964,9 @@ function summary(){
  return `<span>${draft.names.length} người</span><i class="dot"></i><span>${draft.plans.length} vòng</span><i class="dot"></i><span>${fmt(planned(draft)||0)} ván</span>`
 }
 function setup(){
- main.innerHTML=`<div class="hero">${illustration()}<div class="row date">${icon("cal")}${date(Date.now(),true)}</div><h1>Buổi chơi mới</h1><div id="summary" class="summary">${summary()}</div></div>
+ main.innerHTML=`<div class="stage"><div class="hero">${illustration()}<div class="row date">${icon("cal")}${date(Date.now(),true)}</div><h1>Buổi chơi mới</h1><div id="summary" class="summary">${summary()}</div></div>
  <div class="cols"><section class="box panel">${groupField()}<div id="peopleForm" style="margin-top:12px">${namesForm()}</div></section><section class="box panel" id="roundsForm">${roundsForm()}</section></div>
- <div id="setupError" class="alert" role="alert" hidden></div>
+ <div id="setupError" class="alert" role="alert" hidden></div></div>
  <div class="actionbar">${prior?btn("backSession","Quay lại","outline"):stored()}${btn("rates","Đặt mức tiền"+icon("right"),"primary")}</div>`
 }
 function changePlan(){
@@ -898,16 +1061,20 @@ function board(){
  <div class="progress"><div style="width:${100*s.hands.length/total}%"></div></div>
  <div class="summary">${order(p).filter(g=>p[g]).map(g=>`<span>${games[g]} &nbsp;${count(s,r,g)} / ${p[g]}</span>`).join('<i class="dot"></i>')}${s.closed?`<i class="dot"></i>Vòng ${r+1}`:""}</div></div>
  <div class="row">${!s.closed?btn("settings",icon("gear")+"Cài đặt","outline"):btn("reopen","Mở lại","outline")}${btn("settle",icon("coins")+(s.closed?"Tổng kết":"Chốt sổ"),"primary")}</div></section>`
- main.innerHTML=groupTabs(s)+top+`<div class="between tools" style="margin-top:16px">
+ const oldScroll=main.dataset.view===s.id+"/"+tab+"/"+filter?$(".results")?.scrollTop||0:0
+ main.dataset.view=s.id+"/"+tab+"/"+filter
+ main.innerHTML='<div class="stage"><div class="boardInfo">'+groupTabs(s)+top+`<div class="between tools" style="margin-top:16px">
  <div class="tabs">${choice("tab:ledger",icon("grid")+"Bảng điểm",tab==="ledger")}${choice("tab:stats",icon("bars")+"Thống kê",tab==="stats")}</div>
  ${s.plans.length>1?`<select id="filter" aria-label="Lọc theo vòng"><option value="-1">Cả buổi</option>${options}</select>`:'<span class="hint">Đơn vị · đồng</span>'}
  </div>
  <section class="box totals" style="--n:${n}">${stats.map(x=>`<div>${s.closed?who(s,x.i):btn("rename:"+x.i,who(s,x.i)+icon("edit"),"rename","Đổi tên "+s.names[x.i])}${money(x.total,"balance")}<div class="statbar" aria-hidden="true" style="justify-content:space-between"><i style="width:${x.win*100/(rows.length||1)}%"></i><i style="width:${x.loss*100/(rows.length||1)}%"></i></div><small>${x.win} thắng · ${x.loss} thua</small></div>`).join("")}</section>
- ${tab==="ledger"?ledger(s,rows,stats):statistics(s,stats,rows.length)}
+ </div><div class="results">${tab==="ledger"?ledger(s,rows,stats):statistics(s,stats,rows.length)}</div></div>
  <div class="actionbar boardActions">${s.hands.length&&tab==="ledger"?'<span class="deskHint">Chạm một ván để xem'+(s.closed?".":", sửa hoặc xoá.")+'</span>':stored()}
  ${s.closed?btn("new",icon("plus")+"Buổi chơi mới","primary"):!next?btn("extend",icon("plus")+"Thêm vòng","primary"):btn("add",paused.has(s.id)?"Tiếp tục ván đang nhập":icon("plus")+`Ghi ván ${s.hands.length+1} · ${games[next.game]}`,"primary")}</div>`
  const selected=$(".groupList .active"),list=$(".groupList")
  if(selected)list.scrollLeft=selected.offsetLeft-list.offsetLeft-(list.clientWidth-selected.offsetWidth)/2
+ const results=$(".results")
+ if(results)results.scrollTop=oldScroll
 }
 function ledger(s,rows,stats){
  const contents=rows.slice().reverse().map(({h,i})=>{
@@ -1229,7 +1396,8 @@ function saveHand(){
   if(i<0)s.hands.push(clone(h))
   else s.hands[i]=clone(h)
   if(filter!==h.round)filter=-1
-  hide();tab="ledger";persist();board();window.scrollTo(0,0)
+  hide();tab="ledger";persist();board()
+  if(i<0)$(".results").scrollTop=0
   toast(i<0?"Đã ghi ván "+s.hands.length:"Đã cập nhật ván "+(i+1))
  }
  if(h.game==="b"&&h.values.every(v=>v===0))confirmAction("Ghi ván hoà?","Tất cả đều có 0 chi.","Lưu ván",save,false)
@@ -1370,7 +1538,7 @@ document.addEventListener("click",e=>{
   case "rank":assignRank(a);break
   case "chot":
    entry.t.chots.push([-1,-1]);entry.dirty=true;drawEntry()
-   $(".dbody").scrollTop=$(".dbody").scrollHeight;break
+   $$(".chotline").at(-1)?.scrollIntoView({block:"nearest"});break
   case "rmChot":entry.t.chots.splice(i,1);entry.dirty=true;drawEntry();break
   case "binh":entry.b.mode=a;entry.dirty=true;drawEntry();break
   case "saveHand":saveHand();break
@@ -1516,6 +1684,22 @@ async function connect(){
  window.addEventListener("online",sync)
  window.addEventListener("beforeunload",e=>{if(base&&!equal(base,db.sessions)){e.preventDefault();e.returnValue=""}})
 }
+function fitKeyboard(){
+ const viewport=window.visualViewport,root=document.documentElement
+ const editingField=document.activeElement?.matches("input, select")
+ if(viewport&&viewport.scale===1&&editingField&&innerHeight-viewport.height>105){
+  root.style.setProperty("--keyboard-top",viewport.offsetTop+"px")
+  root.style.setProperty("--keyboard-height",viewport.height+"px")
+  root.style.setProperty("--keyboard-bottom",Math.max(0,innerHeight-viewport.height-viewport.offsetTop)+"px")
+  const field=document.activeElement,bounds=field.getBoundingClientRect()
+  if(bounds.bottom>viewport.offsetTop+viewport.height-70||bounds.top<viewport.offsetTop+58)field.scrollIntoView({block:"center"})
+ }else{
+  for(const prop of ["top","height","bottom"])root.style.removeProperty("--keyboard-"+prop)
+ }
+}
+window.visualViewport?.addEventListener("resize",fitKeyboard)
+window.addEventListener("resize",fitKeyboard)
+document.addEventListener("focusout",()=>requestAnimationFrame(fitKeyboard))
 if(shared)connect()
 else render()
 </script>
