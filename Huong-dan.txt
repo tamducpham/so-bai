@@ -50,6 +50,11 @@ GHI ĐIỂM
 
 LƯU VÀ KHÔI PHỤC
 
+• Chọn Chốt sổ → Tải tổng kết Excel để xem số dư, chi tiết từng ván và
+  các khoản phải trả mà không cần kết thúc buổi chơi. Mở biểu đồ cạnh các
+  nhóm để tải chung các nhóm đang chơi. Tệp Excel dùng để đọc và đối chiếu.
+  Để khôi phục điểm vào ứng dụng, dùng bản sao JSON trong Lịch sử.
+
 • Máy chủ lưu %LOCALAPPDATA%\SoBai\ban-chung.json và một bản trước lần
   lưu gần nhất trong du-phong.json. Nếu tệp chính không đọc được, máy chủ
   thử khôi phục bản trước và giữ tệp lỗi để kiểm tra.

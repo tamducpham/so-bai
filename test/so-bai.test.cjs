@@ -72,3 +72,20 @@ test("Hết 12 ván mỗi trò, sửa ván cũ và chốt tiền", () => {
   }
   assert.ok(stats.every(x=>x.total===0))
 })
+
+test("Tổng kết Excel phân tách nhóm và giữ tên người chơi dạng văn bản", async () => {
+  const exporter = html.slice(html.indexOf("function zipWorkbook("), html.indexOf("function downloadSummary("))
+  const summary = vm.runInNewContext(src + "\n" + exporter + "\nsummaryWorkbook", {
+    groupName: s=>s.group, esc: value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;"),
+    TextEncoder, Blob
+  })
+  const s = {...defaults(),group:"Bàn 1",names:["=1+1","An & Chi","Hà","Duy"],created:Date.now(),hands:[regular,binh]}
+  const file = summary([s,{...s,group:"Bàn 2",hands:[]}])
+  assert.equal(file.type,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+  const body = Buffer.from(await file.arrayBuffer())
+  assert.equal(body.readUInt32LE(0),0x04034b50)
+  assert.equal(body.readUInt32LE(body.length-22),0x06054b50)
+  assert.ok(body.includes("1 Tổng kết") && body.includes("2 Tổng kết"))
+  assert.ok(body.includes(">An &amp; Chi</t>") && body.includes(">=1+1</t>"))
+  assert.ok(body.includes("SUM('1 Từng ván'!F6:F7)</f><v>80</v>"))
+})

@@ -9,6 +9,7 @@ Mở [Sổ Bài trên GitHub Pages](https://tamducpham.github.io/so-bai/) hoặc
 - Tá lả hỗ trợ xếp hạng, móm, ù, đền làng và nhiều cây chốt tăng giá trong một ván.
 - Binh cho nhập số chi ròng theo người hoặc theo cặp.
 - Chạm một dòng để xem, sửa hoặc xoá ván. Chốt sổ tính số tiền cần trả sau khi gộp các vòng.
+- Chọn **Chốt sổ → Tải tổng kết Excel** để lưu số dư, người trả và người nhận, kết quả từng ván và các khoản chốt. Khi có nhiều nhóm, chọn biểu tượng biểu đồ bên cạnh tên nhóm để tải chung một tệp Excel.
 
 Trang GitHub Pages lưu điểm trong trình duyệt trên từng máy. Vào **Lịch sử → Tải bản sao** để sao lưu hoặc chuyển sổ sang máy khác. Mã nguồn trên GitHub không chứa dữ liệu buổi chơi.
 
