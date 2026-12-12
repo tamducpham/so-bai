@@ -1,0 +1,8 @@
+*.json
+*.json.*
+*.tmp
+*.zip
+.env
+.env.*
+_site/
+node_modules/
